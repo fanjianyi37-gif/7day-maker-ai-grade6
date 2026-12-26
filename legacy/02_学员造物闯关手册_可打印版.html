@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 天造物型 AI 通识课 · 学员造物闯关手册（可填写 · 可打印）</title>
+<style>
+:root{
+  --ink:#111113;
+  --ink-2:#2f3238;
+  --mute:#63676f;
+  --paper:#f8f6f0;
+  --card:#ffffff;
+  --yel:#f5c400;
+  --yel-soft:#fff5c2;
+  --line:#d8d5cc;
+  --line-dark:#111113;
+  --ok:#13734a;
+  --warn:#b33b1d;
+  --disp:"DIN Condensed","Arial Narrow","Impact","PingFang SC",sans-serif;
+  --cjk:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#17171a;color:var(--ink);font-family:var(--cjk);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+
+/* 顶部悬浮操作条（打印隐藏） */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:10px 20px;background:#0e0e11;border-bottom:2px solid #2b2b30;color:#f4f2ec;
+}
+.tb-left,.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.tb-badge{background:var(--yel);color:var(--ink);font-family:var(--disp);font-size:16px;padding:3px 9px;border-radius:6px;letter-spacing:.06em;line-height:1.1}
+.tb-nav{display:flex;gap:4px;flex-wrap:wrap}
+.tb-btn{
+  background:#1f1f24;color:#e7e4dc;border:1px solid #3c3c44;border-radius:8px;
+  padding:6px 11px;font-size:13px;cursor:pointer;transition:all .15s ease;white-space:nowrap;
+}
+.tb-btn:hover{border-color:var(--yel);color:#fff}
+.tb-btn.primary{background:var(--yel);color:var(--ink);border-color:var(--yel);font-weight:700}
+.tb-btn.primary:hover{background:#ffd84a}
+.tb-btn.danger:hover{border-color:#ff7b57;color:#ff9b80}
+.tb-status{font-size:12px;color:#9a9890;margin-left:4px}
+
+/* 纸页容器 */
+.pages{padding:24px 16px 56px;display:flex;flex-direction:column;gap:28px;align-items:center}
+.sheet{
+  width:210mm;min-height:297mm;
+  background:var(--paper);
+  color:var(--ink);
+  padding:13mm 15mm 12mm;
+  position:relative;
+  display:flex;flex-direction:column;
+  border-radius:6px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+  background-image:radial-gradient(rgba(17,17,19,.045) 0.7px, transparent 0.7px);
+  background-size:10px 10px;
+}
+
+/* 页眉页脚 */
+.s-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:8px;border-bottom:2.5px solid var(--ink);margin-bottom:14px;
+  font-size:12px;font-weight:700;letter-spacing:.04em;
+}
+.s-head .brand-mark{display:flex;align-items:center;gap:8px}
+.s-head .dot{width:10px;height:10px;border-radius:50%;background:var(--yel);border:2px solid var(--ink)}
+.s-head .meta{color:var(--mute);font-family:var(--mono);font-weight:600;font-size:11px}
+.s-foot{
+  margin-top:auto;padding-top:8px;border-top:1.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--mute);
+}
+.s-foot strong{color:var(--ink);font-family:var(--mono);font-size:12px}
+
+/* 封面 */
+.cover-hero{
+  background:var(--ink);color:var(--paper);
+  border:2.5px solid var(--ink);border-radius:14px;
+  padding:22px 24px;margin-bottom:16px;
+  box-shadow:6px 6px 0 var(--yel);
+  position:relative;overflow:hidden;
+}
+.cover-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;
+  padding:4px 10px;border-radius:6px;letter-spacing:.08em;margin-bottom:12px;
+}
+.cover-hero h1{margin:0;font-size:36px;line-height:1.12;letter-spacing:.01em}
+.cover-hero h1 span{color:var(--yel)}
+.cover-sub{margin:10px 0 0;color:#d6d2c7;font-size:14px;line-height:1.6}
+.cover-id{
+  display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:12px;margin:16px 0;
+}
+.id-box{
+  background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.id-box label{display:block;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.06em;margin-bottom:2px}
+.id-box input{width:100%;border:0;outline:0;background:transparent;font-size:14px;font-weight:700;padding:2px 0;border-bottom:1.5px dashed #c8c4b8}
+
+/* 卡片与标题 */
+.day-banner{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+  margin-bottom:12px;
+}
+.day-no{
+  font-family:var(--disp);font-size:52px;line-height:.88;
+  background:var(--yel);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:10px;
+  padding:7px 13px 4px;box-shadow:4px 4px 0 var(--ink);
+  min-width:68px;text-align:center;
+}
+.day-title h2{margin:0;font-size:24px;line-height:1.2}
+.day-title p{margin:4px 0 0;font-size:12.5px;color:var(--mute);font-weight:600}
+.pips{display:flex;gap:5px;align-items:center}
+.pip{width:14px;height:6px;border-radius:99px;background:#d9d5cb;border:1px solid #b8b3a6}
+.pip.done{background:var(--ink);border-color:var(--ink)}
+.pip.now{background:var(--yel);border-color:var(--ink);width:22px}
+
+.mission{
+  background:var(--yel-soft);border:2px solid var(--ink);border-radius:12px;
+  padding:11px 14px;box-shadow:4px 4px 0 var(--ink);margin-bottom:12px;
+  font-size:13.5px;line-height:1.55;font-weight:600;
+}
+.mission-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;
+  font-size:11.5px;font-weight:500;color:var(--ink-2);
+}
+.mission-chip{
+  background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:5px 8px;
+}
+.mission-chip b{color:var(--ink);margin-right:4px}
+
+.sec-h{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:12px 0 7px;padding-left:10px;border-left:5px solid var(--yel);
+  font-size:14px;font-weight:800;letter-spacing:.02em;
+}
+.sec-h span{font-size:11px;font-weight:600;color:var(--mute)}
+
+.rule-note{
+  background:#fff;border:1.5px dashed var(--ink);border-radius:9px;
+  padding:7px 11px;font-size:11.5px;line-height:1.5;color:var(--ink-2);margin-bottom:10px;
+}
+.rule-note strong{color:var(--warn)}
+
+.write-box{
+  background:#fff;border:1.8px solid var(--ink);border-radius:10px;
+  padding:8px 11px;margin-bottom:8px;
+}
+.write-box label{display:block;font-size:12px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+.write-box textarea{
+  width:100%;border:0;outline:0;resize:vertical;background:transparent;
+  font-size:12.5px;line-height:20px;min-height:42px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 19px, #dedad0 19px 20px);
+}
+.write-box.tall textarea{min-height:62px}
+.write-box.short textarea{min-height:24px}
+
+.checks{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.chk{
+  display:flex;align-items:flex-start;gap:8px;
+  background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:6px 9px;
+  font-size:12.2px;line-height:1.45;cursor:pointer;
+}
+.chk input{width:15px;height:15px;margin-top:2px;accent-color:var(--ink);flex:none}
+.chk.checked{background:#eef8f2;border-color:var(--ok)}
+
+.delivery-strip{
+  margin-top:8px;background:var(--ink);color:var(--paper);border-radius:9px;
+  padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px;line-height:1.45;
+}
+.delivery-strip b{color:var(--yel)}
+
+/* 目录表 */
+table.map{width:100%;border-collapse:collapse;margin:10px 0 14px;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+table.map th{background:var(--ink);color:var(--yel);font-size:12px;padding:8px 9px;text-align:left}
+table.map td{padding:7px 9px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+table.map tr:last-child td{border-bottom:0}
+table.map .dnum{font-family:var(--disp);font-size:19px;color:var(--ink);line-height:1}
+table.map .jump{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:3px;cursor:pointer}
+
+.treasure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.t-card{
+  background:#fff;border:2px solid var(--ink);border-radius:11px;padding:11px 12px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.t-card .t-no{
+  display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:50%;background:var(--yel);border:1.5px solid var(--ink);
+  font-family:var(--mono);font-size:12px;font-weight:800;margin-bottom:6px;
+}
+.t-card h3{margin:0 0 4px;font-size:13.5px}
+.t-card p{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+
+/* 评议卡 */
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.q-pill{
+  background:#fff;border:1.8px solid var(--ink);border-radius:10px;padding:8px 10px;
+}
+.q-pill b{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-bottom:3px}
+.q-pill i{
+  display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:50%;background:var(--yel);border:1.5px solid var(--ink);
+  font-style:normal;font-size:11px;font-weight:800;
+}
+.q-pill p{margin:0;font-size:11px;color:var(--mute);line-height:1.45}
+
+.rev-card{
+  background:#fff;border:2px solid var(--ink);border-radius:11px;
+  padding:9px 12px;margin-bottom:9px;box-shadow:3px 3px 0 #d9d4c6;
+}
+.rev-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  padding-bottom:6px;border-bottom:1.5px solid var(--line);margin-bottom:6px;
+}
+.rev-role{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px}
+.rev-role span{background:var(--ink);color:var(--yel);padding:2px 7px;border-radius:5px;font-family:var(--mono);font-size:11px}
+.rev-meta{display:flex;gap:8px;font-size:11px;color:var(--mute)}
+.rev-meta input{width:68px;border:0;border-bottom:1px solid #b8b3a6;background:transparent;font-size:11px;padding:1px 2px;outline:0}
+.rev-row{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start;margin:4px 0}
+.rev-row i{
+  display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:50%;background:#efece3;border:1px solid var(--ink);
+  font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px;
+}
+.rev-row input{
+  width:100%;border:0;border-bottom:1px dashed #c8c4b8;background:transparent;
+  font-size:12px;padding:2px 0;outline:0;
+}
+
+/* 迭代轮次表 */
+.iter-card{
+  background:#fff;border:2px solid var(--ink);border-radius:11px;padding:9px 12px;margin-bottom:9px;
+}
+.iter-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  background:var(--yel-soft);margin:-9px -12px 8px;padding:6px 12px;
+  border-bottom:1.8px solid var(--ink);border-radius:9px 9px 0 0;font-size:12px;font-weight:800;
+}
+.iter-head input{width:60px;border:0;border-bottom:1px solid var(--ink);background:transparent;font-size:11.5px;padding:0 2px;outline:0}
+.iter-grid{display:grid;grid-template-columns:104px 1fr;gap:5px 10px;align-items:center;font-size:11.5px}
+.iter-grid b{color:var(--ink-2)}
+.iter-grid input{width:100%;border:0;border-bottom:1px dashed #c8c4b8;background:transparent;font-size:12px;padding:3px 0;outline:0}
+
+/* 结业验收 */
+.score-row{
+  background:#fff;border:2px solid var(--ink);border-radius:11px;padding:10px 12px;margin-bottom:9px;
+}
+.score-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.score-top h3{margin:0;font-size:15px}
+.score-tag{background:var(--yel);border:1.5px solid var(--ink);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800}
+.score-fields{display:flex;gap:10px;font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
+.score-fields label{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.score-fields select,.score-fields input{
+  border:1.5px solid var(--ink);border-radius:6px;padding:2px 5px;font-size:11.5px;background:var(--paper);
+}
+.score-desc{font-size:11.5px;color:var(--mute);margin:0 0 6px}
+.score-row input.ev{
+  width:100%;border:0;border-bottom:1px dashed #b9b4a7;background:transparent;font-size:12px;padding:3px 0;outline:0;
+}
+
+.legend-pill{
+  display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;font-size:12px;font-weight:700;
+}
+.legend-pill span{
+  padding:4px 10px;border-radius:99px;border:1.8px solid var(--ink);background:#fff;
+}
+.legend-pill span.lv2{background:var(--yel)}
+
+@media(max-width:860px){
+  .sheet{width:100%;min-height:auto;padding:18px}
+  .q3,.treasure-grid,.cover-id,.mission-grid{grid-template-columns:1fr}
+}
+
+/* 打印样式 */
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff}
+  .toolbar{display:none!important}
+  .pages{padding:0;gap:0;display:block}
+  .sheet{
+    width:210mm;height:297mm;min-height:297mm;
+    border-radius:0;box-shadow:none;
+    page-break-after:always;break-after:page;
+    background-image:none;
+    overflow:hidden;
+  }
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .write-box textarea{resize:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <div class="tb-brand">
+      <span class="tb-badge">MAKER 07</span>
+      <span>学员造物闯关手册</span>
+      <span class="tb-status" id="saveStatus">已自动存本地</span>
+    </div>
+    <nav class="tb-nav" aria-label="快捷跳转" id="quickNav"></nav>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" id="btnExport">导出记录 JSON</button>
+    <button class="tb-btn" id="btnImport">导入记录</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="tb-btn danger" id="btnReset">清空填写</button>
+    <button class="tb-btn primary" id="btnPrint">🖨️ 打印 / 存为 PDF</button>
+  </div>
+</header>
+
+<main class="pages" id="pages"></main>
+
+<script>
+'use strict';
+const STORE_KEY = 'maker_ai_7days_workbook_v1';
+
+const DAYS = [
+  {
+    n:1, title:'办一场桌上微型展览', task:'物件展签', ability:'说清楚 · 能判断', mins:45,
+    prompt:'换一件课上没用过的小东西，做一张“请你再看一眼”的观察展签，摆在实物旁边。找一个人试读，先不解释。交展签、改前原句和对方的第一个真实动作。',
+    ideas:'钥匙上的小磨痕 / 一本书的书脊 / 文具或乐高的某个细节',
+    tools:'课堂试通的文字对话工具 + 纸笔（有相机可拍摆放照）',
+    checks:[
+      '明确写给谁看，60 字以内只有一个主要动作。',
+      '事实能从实物或本人观察核对；想象的内容已经标明。',
+      '试读者做出了真实动作，保留了修改前后的一句话。'
+    ],
+    evidence:'原句 · 改句 · 真实动作',
+    next:'第 2 天开场评议：把展签靠在实物旁，不给口头提示，看对方照做后发现了什么。',
+    revIntro:'把展签靠在实物旁，先不说话。请体验者照卡做一个动作，再说出他新看到的细节。',
+    q1:'哪个字或动作，让你真的多看了一眼实物？',
+    q2:'哪句话像万能废话（换个东西也成立），或和实物不符？',
+    q3:'如果只换一个词或一个动作，你希望它怎么引导你？',
+    revTag:'第 2 天开场'
+  },
+  {
+    n:2, title:'做一个能点的选择页', task:'两条路', ability:'说清楚 · 会拆解', mins:50,
+    prompt:'给身边一个人设计一次“二选一小决定”。沿用二选一结构，换掉问题和行动。交可打开的网页成品或能翻动的三张纸卡，附两条路的预期与实测结果。',
+    ideas:'放学后的 3 分钟 / 周末画什么 / 新朋友第一次来桌边玩什么',
+    tools:'文字对话工具 + 课堂主课件里的“两条路”练习台（或三张纸卡）',
+    checks:[
+      '只看按钮名字就能分清两条路，两个结果没有重复。',
+      '两条路都能返回起点，按“甲 → 返回 → 乙 → 返回 → 甲”测过。',
+      '导出的 HTML 重新打开能玩，或纸卡能让别人独立走完。'
+    ],
+    evidence:'三格草图 · 两路实测 · 成品',
+    next:'第 3 天开场评议：先说你想达成什么，选一条路，再回去走另一条。作者不讲解。',
+    revIntro:'体验者先说想得到什么，选一条路走完，再返回走另一条。作者全程不解释。',
+    q1:'哪个按钮让你一眼就知道点下去会发生什么？',
+    q2:'哪一次点击和你想的不一样，或者找不到回去的路？',
+    q3:'如果只改一个按钮或一句结果，你想怎么改？',
+    revTag:'第 3 天开场'
+  },
+  {
+    n:3, title:'让别人来挑游戏的错', task:'规则侦探', ability:'会拆解 · 敢迭代', mins:60,
+    prompt:'换一个你喜欢的主题，做三关陌生人不用你教就能玩的小游戏。找人故意答错一题，留一次有效修改。交三关题目、手算答案、至少三条测试记录和一处修改。',
+    ideas:'找出成对的物件 / 图形或拍手节奏规律 / 新同学认出三个标记',
+    tools:'文字对话工具 + 课堂主课件里的“规则侦探”练习台（或双面纸卡与记分纸）',
+    checks:[
+      '每题都能证明只有一个正确答案，并说清另一项错在哪里。',
+      '全对、全错、重玩归零都亲自测过，记下预期和实际结果。',
+      '根据玩家的一次误解只改一处，重新跑过原来那道题。'
+    ],
+    evidence:'三关题目 · 答案依据 · 测试表',
+    next:'第 4 天开场评议：先独立玩一局，再故意答错或连点同一题，最后点重新开始。',
+    revIntro:'先完整玩一局，再故意选错一次、连点两次同一按钮，最后重玩，说出你理解的计分规则。',
+    q1:'哪一关让你突然秒懂玩法，或者想接着往下玩？',
+    q2:'哪一题有歧义、解释太虚，或者分数和你算的不一样？',
+    q3:'如果只改一条规则或一句错误提示，你会改哪里？',
+    revTag:'第 4 天开场'
+  },
+  {
+    n:4, title:'用 15 秒讲清一个变化', task:'一镜短片', ability:'说清楚 · 能判断', mins:50,
+    prompt:'用身边一件或两件小物表达一种变化（例如从乱到齐、从空到满）。交约 15 秒无对白短片两版和一句取舍理由。没有相机时，交两版三格纸分镜并标明为原型。',
+    ideas:'书桌上多了一个座位 / 书页里滑出一张纸条 / 盒子被一点点打开',
+    tools:'文字对话工具 + 已试通的手机相机与相册（无需剪辑或视频生成账号）',
+    checks:[
+      '关掉声音、不看标题，观众也能说出从什么变成了什么。',
+      '两版只改一个变量（机位、动作速度或停顿），留有三格与秒数。',
+      '分清观众说出的原话和你自己想表达的情绪，素材可安全展示。'
+    ],
+    evidence:'三格分镜 · 两版 · 观众原话',
+    next:'第 5 天开场评议：静音看一遍，先说“看见什么从哪变到哪”，再说感受。',
+    revIntro:'静音看一遍，先用大白话复述画面里发生了什么变化，再说自己的感受。',
+    q1:'哪一秒或哪个小动作，让你瞬间看懂了变化？',
+    q2:'哪一刻没看清，或哪句解释超出了画面里真正有的东西？',
+    q3:'如果只改“机位 / 动作 / 停顿”里的一个，你选哪个？',
+    revTag:'第 5 天开场'
+  },
+  {
+    n:5, title:'把一堆念头变成可用工具', task:'灵感筛选台', ability:'会拆解 · 能判断', mins:60,
+    prompt:'用至少五条自己的点子或材料做一份筛选台，写清入选条件，并故意放一条不好判断的边界案例。交筛选前后记录、导出清单和一条人工判断理由。约一个人明天带来真实小麻烦。',
+    ideas:'周末最想做的五件事 / 手工作品点子候选 / 班级活动小游戏备选',
+    tools:'文字对话工具 + 主课件里的“灵感筛选台”（或编号纸条与清单纸）',
+    checks:[
+      '五条都有去向（待定 / 入选 / 暂放），边界项写明了你的理由。',
+      '空结果、同名重输、清除筛选至少各试过一次。',
+      '导出的清单和实际入选一致，知道刷新页面前怎么保存草稿。'
+    ],
+    evidence:'筛选规则 · 清单 · 边界案例',
+    next:'第 6 天开场评议：先只看入选项，再恢复全部，最后核对带走的清单。',
+    revIntro:'先找到入选的条目，再点恢复全部，最后核对导出清单，说说哪一步最容易误以为东西丢了。',
+    q1:'哪个状态标签或操作按钮，让你一下省了一步？',
+    q2:'哪里让你以为东西被删了，或者看不懂为什么选它？',
+    q3:'如果只改一处，怎样让你更快找到并带走入选结果？',
+    revTag:'第 6 天开场'
+  },
+  {
+    n:6, title:'替一个真人解决一件小事', task:'真实委托原型', ability:'说清楚 · 会拆解', mins:75,
+    prompt:'继续课上的同一件作品，把 V1 带给真实需要它的人试一试。根据卡点只改一个变量成 V2，用同一个任务复测，完成第 2 轮修改。交 V0–V2、原话、两轮记录和仍没解决的一处。',
+    ideas:'帮家人快速找东西的指引卡 / 给新同学的小游戏入门关 / 社团摊位小选择页',
+    tools:'只用前五天亲手跑通过并在今天复验过的工具 + 纸质备份',
+    checks:[
+      '真实委托人确认过需求，至少有一句原话可以回查。',
+      '别人真的试过，留下了真实动作或原话（未测则标待补）。',
+      '第 1、2 轮修改都写清了：假设、只改一项、同任务复测结果。'
+    ],
+    evidence:'V0–V2 · 原话 · 两轮复测',
+    next:'第 7 天开场评议：按原来的真实麻烦直接使用 V2，指出完成在哪里或放弃在哪一步。',
+    revIntro:'直接按原本遇到的小麻烦去用 V2。指出任务成功完成在哪里，或者你卡住放弃的那一步。',
+    q1:'哪一处细节，让你觉得“这是专门替我的麻烦做的”？',
+    q2:'哪一步和你平时的习惯不合，或者需要作者在旁边解释？',
+    q3:'如果只为了完成这件事改一处，你觉得最该先改哪里？',
+    revTag:'第 7 天开场'
+  },
+  {
+    n:7, title:'放开手，让作品自己说话', task:'交付与换题', ability:'能判断 · 敢迭代', mins:45,
+    prompt:'把最后一版交到真实使用者手里。若结业展演暴露新问题，就补第 4 或第 5 轮；否则独立重开再测一遍。交成品、一句使用说明、已知局限、3–5 轮修改记录，并回复大家最想采纳哪条意见。',
+    ideas:'送给家人的可用版 / 给好朋友的试玩版 / 给小团队的真实体验版',
+    tools:'沿用已验证的工具和交付方式，仅在获准的小范围展示，无需公开发网或付费',
+    checks:[
+      '接收人能独立打开并完成目标，或已如实记录卡在哪一步。',
+      '同一件作品有 3–5 轮可复查证据，并坦白了一个暂时做不到的局限。',
+      '已约定课后回收多方评议，缺席的标注“待收”，绝不编造评价。'
+    ],
+    evidence:'交付件 · 说明 · 3–5轮证据 · 回评',
+    next:'第 8 天异步收评：请对方只凭一句说明独立打开试用，收回意见后写明准备采纳哪条及理由。',
+    revIntro:'课后异步：只凭那一句使用说明独立打开并使用，写下真实结果。缺席者标注待收。',
+    q1:'作者不在旁边讲，哪一个细节还是帮到了你？',
+    q2:'你自己用的时候，卡在了哪一步，或哪处和承诺不一样？',
+    q3:'如果只改一处让你下次还愿意用，你会选哪里？',
+    revTag:'结业异步'
+  }
+];
+
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }catch{ return {}; }
+}
+let state = loadState();
+const saveStatus = document.getElementById('saveStatus');
+let saveTimer;
+function persist(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    saveStatus.textContent = '已自动存本地 · ' + new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  }catch{
+    saveStatus.textContent = '本地存储受限，请及时导出 JSON';
+  }
+}
+function bindField(el, key){
+  if(el.type==='checkbox'){
+    el.checked = !!state[key];
+    el.closest('.chk')?.classList.toggle('checked', el.checked);
+    el.addEventListener('change', ()=>{
+      state[key] = el.checked;
+      el.closest('.chk')?.classList.toggle('checked', el.checked);
+      persist();
+    });
+  }else{
+    if(state[key] !== undefined) el.value = state[key];
+    el.addEventListener('input', ()=>{
+      state[key] = el.value;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persist, 180);
+    });
+  }
+}
+
+function pips(n){
+  return '<div class="pips" aria-hidden="true">' + DAYS.map(d =>
+    `<span class="pip ${d.n < n ? 'done' : d.n === n ? 'now' : ''}"></span>`
+  ).join('') + '</div>';
+}
+
+function head(right){
+  return `<div class="s-head"><div class="brand-mark"><span class="dot"></span><span>7 天造物型 AI 通识课 · 学员造物闯关手册</span></div><span class="meta">${right}</span></div>`;
+}
+function foot(num, total){
+  return `<div class="s-foot"><span>先自己想清楚，再向 AI 提问 · 遇到做不到的如实写下来</span><strong>${String(num).padStart(2,'0')} / ${String(total).padStart(2,'0')}</strong></div>`;
+}
+
+function render(){
+  const TOTAL = 18;
+  const root = document.getElementById('pages');
+  const html = [];
+
+  // P01 封面护照页
+  html.push(`
+  <section class="sheet" id="p-cover">
+    ${head('使用方式 / 浏览器填写 · 或一键打印')}
+    <div class="cover-hero">
+      <div class="cover-kicker">MAKER × AI · 7 DAYS PASSPORT</div>
+      <h1>我的 <span>7 天</span>造物闯关记录</h1>
+      <p class="cover-sub">这本手册不考你背名词，只帮你记下一件事：<strong>下一次遇到新问题，我知道先自己想什么、让 AI 帮哪部分、拿什么证据判断，以及失败后只从哪儿改。</strong></p>
+    </div>
+
+    <div class="cover-id">
+      <div class="id-box"><label>小造物主 / 姓名或代号</label><input data-k="meta.name" placeholder="例如：阿乐"></div>
+      <div class="id-box"><label>开始日期</label><input data-k="meta.date" placeholder="2026-__-__"></div>
+      <div class="id-box"><label>我的测试伙伴</label><input data-k="meta.partners" placeholder="同学 / 家人 / 老师"></div>
+    </div>
+
+    <div class="sec-h">今天翻到哪一页 <span>点击任务名可直接跳转；打印时每天为正反两页</span></div>
+    <table class="map">
+      <thead><tr><th>天</th><th>闯关作品</th><th>课后建议</th><th>我要带走的证据</th><th>页码</th></tr></thead>
+      <tbody>
+        ${DAYS.map(d=>`
+          <tr>
+            <td class="dnum">0${d.n}</td>
+            <td><span class="jump" data-jump="day-${d.n}">${d.task}</span> · ${d.title}</td>
+            <td>${d.mins} 分钟</td>
+            <td>${d.evidence}</td>
+            <td style="font-family:var(--mono);font-size:11.5px">${d.n*2}–${d.n*2+1}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+
+    <div class="sec-h">整本手册，请收好这三样宝贝 <span>结业验收只看真证据</span></div>
+    <div class="treasure-grid">
+      <div class="t-card"><div class="t-no">1</div><h3>我先写的草稿</h3><p>问 AI 之前，先写清“给谁用、要做什么、有什么限制、怎样才算成功”，再画第一步→下一步→完成。</p></div>
+      <div class="t-card"><div class="t-no">2</div><h3>一次“没听 AI 的”</h3><p>记下一条你拒绝照搬的 AI 建议。实物细节、试玩者的动作、你找出的反例，都能当理由。</p></div>
+      <div class="t-card"><div class="t-no">3</div><h3>同一作品多轮改</h3><p>存好最初版 V0。每轮只改一个地方，再用同一个任务测一遍。第 16–17 页专门用来记 3–5 轮进化。</p></div>
+    </div>
+
+    <div class="rule-note">
+      <strong>安全与诚实公约：</strong>只用课堂上亲手跑通的工具；绝不向 AI 输入真实密码、家庭住址、电话或未经允许的他人照片。作品只给同意参与的伙伴看。如果遇到断网或工具卡住，直接用纸笔版完成，并如实写明“纸面原型 / 待验证”——诚实比假装完美更酷！
+    </div>
+    ${foot(1, TOTAL)}
+  </section>`);
+
+  // P02–P15 每天两页
+  DAYS.forEach(d=>{
+    const pWork = d.n * 2;
+    const pRev = d.n * 2 + 1;
+    // 左页：课后作业卡
+    html.push(`
+    <section class="sheet" id="day-${d.n}">
+      ${head(`第 ${d.n} 天 / 闯关作业卡`)}
+      <div class="day-banner">
+        <div class="day-no">0${d.n}</div>
+        <div class="day-title">
+          <h2>${d.title}</h2>
+          <p>${d.ability} &nbsp;·&nbsp; 作品：${d.task} &nbsp;·&nbsp; 建议 ${d.mins} 分钟</p>
+        </div>
+        ${pips(d.n)}
+      </div>
+
+      <div class="mission">
+        ${d.prompt}
+        <div class="mission-grid">
+          <div class="mission-chip"><b>换题灵感：</b>${d.ideas}</div>
+          <div class="mission-chip"><b>可用工具：</b>${d.tools}</div>
+        </div>
+      </div>
+
+      <div class="rule-note"><strong>防踩坑提醒：</strong>课后不装新软件、不新开账号！如果数字工具卡住超过 10 分钟，立刻存好现版，改用纸笔版继续并标注未验证处。</div>
+
+      <div class="sec-h">开始之前，我先自己想 <span>先写下来，再去问 AI（可另附纸面草图）</span></div>
+      <div class="write-box">
+        <label>1. 给谁用？希望他做成什么动作？怎样才算“过关”？</label>
+        <textarea data-k="d${d.n}.who" placeholder="写越具体越好，比如：给第一次来我桌边的朋友……"></textarea>
+      </div>
+      <div class="write-box">
+        <label>2. 必须保留什么？想要什么口吻/样子？为了不跑偏，我先不做什么？</label>
+        <textarea data-k="d${d.n}.rule"></textarea>
+      </div>
+      <div class="write-box short">
+        <label>3. 我的先后顺序（先做哪一步 → 做完怎么检查？）</label>
+        <textarea data-k="d${d.n}.plan"></textarea>
+      </div>
+
+      <div class="sec-h">交付前逐项核对 <span>三项都要亲自试一遍再打勾</span></div>
+      <div class="checks">
+        ${d.checks.map((c,i)=>`
+          <label class="chk"><input type="checkbox" data-k="d${d.n}.chk${i}"><span>${c}</span></label>
+        `).join('')}
+      </div>
+
+      <div class="write-box">
+        <label>我采纳了 AI 的哪条建议，又拒绝了哪条？我的证据是什么？</label>
+        <textarea data-k="d${d.n}.ai"></textarea>
+      </div>
+      <div class="write-box">
+        <label>我这次只改了哪一处？别人重新试过后，发生了什么？</label>
+        <textarea data-k="d${d.n}.fix"></textarea>
+      </div>
+
+      <div class="delivery-strip">
+        <b>要交的证据</b><span>${d.evidence}</span>
+        <b>下一步</b><span>${d.next}</span>
+      </div>
+      ${foot(pWork, TOTAL)}
+    </section>`);
+
+    // 右页：多人独立评议单
+    const roles = ['目标使用者','首次体验者','导师 / 观察员'];
+    html.push(`
+    <section class="sheet" id="rev-${d.n}">
+      ${head(`第 ${d.n} 天评议单 / ${d.revTag}`)}
+      <div class="day-banner">
+        <div class="day-no">0${d.n}</div>
+        <div class="day-title">
+          <h2>${d.task} · 独立评议单</h2>
+          <p>先试用，再填写 · 只记看见的动作和原话 · 作者全程先不解释</p>
+        </div>
+        ${pips(d.n)}
+      </div>
+
+      <div class="mission">${d.revIntro}</div>
+
+      <div class="q3">
+        <div class="q-pill"><b><i>1</i>最打动你的细节</b><p>${d.q1}</p></div>
+        <div class="q-pill"><b><i>2</i>卡住 / 不对劲处</b><p>${d.q2}</p></div>
+        <div class="q-pill"><b><i>3</i>只改一处建议</b><p>${d.q3}</p></div>
+      </div>
+
+      ${roles.map((r,ri)=>`
+        <div class="rev-card">
+          <div class="rev-head">
+            <div class="rev-role"><span>0${ri+1}</span>${r}</div>
+            <div class="rev-meta">
+              <label>代号 <input data-k="d${d.n}.r${ri}.who"></label>
+              <label>版本 <input data-k="d${d.n}.r${ri}.ver" style="width:46px" placeholder="V1"></label>
+              <label>日期 <input data-k="d${d.n}.r${ri}.dt" style="width:68px"></label>
+            </div>
+          </div>
+          <div class="rev-row"><i>1</i><input data-k="d${d.n}.r${ri}.a1" placeholder="写下具体字句、画面或动作……"></div>
+          <div class="rev-row"><i>2</i><input data-k="d${d.n}.r${ri}.a2" placeholder="写下停顿、皱眉、猜错或觉得很虚的地方……"></div>
+          <div class="rev-row"><i>3</i><input data-k="d${d.n}.r${ri}.a3" placeholder="只挑最关键的一处建议……"></div>
+        </div>
+      `).join('')}
+
+      <div class="rule-note" style="margin-top:2px"><strong>人不够怎么办？</strong>如果当天只有 2 个人（例如孩子 + 家长），先如实填好 2 份，把第 3 份留空并标“待补”，绝对不要替别人编造评价。打印时也可把本页多印两份分别手写。</div>
+
+      <div class="sec-h">作者收回意见，定下 1–2 个必改点 <span>决定权永远在你手里</span></div>
+      <div class="write-box tall">
+        <label>我先改哪一处？为什么？哪条建议我决定先不采纳？</label>
+        <textarea data-k="d${d.n}.decide1"></textarea>
+      </div>
+      <div class="write-box tall">
+        <label>如果还有第二处要改，复测时我准备找谁、重点观察什么动作？</label>
+        <textarea data-k="d${d.n}.decide2"></textarea>
+      </div>
+      ${foot(pRev, TOTAL)}
+    </section>`);
+  });
+
+  // P16 连续修改记录（第 1–3 轮）
+  const roundCard = (num, tag) => `
+    <div class="iter-card">
+      <div class="iter-head">
+        <span>第 ${num} 轮 &nbsp;·&nbsp; ${tag}</span>
+        <span>改前 <input data-k="it${num}.pre" placeholder="V${num-1}"> &nbsp;→&nbsp; 改后 <input data-k="it${num}.post" placeholder="V${num}"> &nbsp; 体验者 <input data-k="it${num}.who" style="width:76px"></span>
+      </div>
+      <div class="iter-grid">
+        <b>实际发生了什么</b><input data-k="it${num}.obs" placeholder="对方点哪里停住了？说了什么原话？">
+        <b>我猜原因是</b><input data-k="it${num}.hyp" placeholder="把你的猜测写下来，待会去验证">
+        <b>这次只改一项</b><input data-k="it${num}.chg" placeholder="一次只动一个变量，别全部推倒重来！">
+        <b>同任务复测结果</b><input data-k="it${num}.res" placeholder="用同一件事再试一遍，变化是什么？">
+        <b>保留还是退回</b><input data-k="it${num}.keep" placeholder="变好就保留，变糟就大胆退回上一版并写明理由！">
+      </div>
+    </div>`;
+
+  html.push(`
+  <section class="sheet" id="p-iter">
+    ${head('第 6–7 天 / 连续修改证据（第 1–3 轮）')}
+    <div class="day-banner">
+      <div class="day-no" style="font-size:36px;padding:11px 10px">V0→3</div>
+      <div class="day-title">
+        <h2>同一件作品，进化三轮</h2>
+        <p>先存好 V0 · 每轮只改一个变量 · 改完用同一个任务复测 · 退回旧版同样算好证据</p>
+      </div>
+    </div>
+    <div class="cover-id" style="margin:6px 0 12px;grid-template-columns:1fr .7fr 1.3fr">
+      <div class="id-box"><label>作品名称</label><input data-k="it.title"></div>
+      <div class="id-box"><label>起始版本</label><input data-k="it.start" placeholder="V0"></div>
+      <div class="id-box"><label>我打算让谁做成什么事？</label><input data-k="it.goal"></div>
+    </div>
+    ${roundCard(1,'第 6 天课上')}
+    ${roundCard(2,'第 6 天课后')}
+    ${roundCard(3,'第 7 天结业日')}
+    <div class="rule-note"><strong>小提示：</strong>单纯为了凑轮次换个按钮颜色不算有效迭代！只有解决了一个“别人真的卡住、能复现”的问题，才叫一次漂亮进化。</div>
+    ${foot(16, TOTAL)}
+  </section>`);
+
+  // P17 选做第 4–5 轮 + 交付说明
+  html.push(`
+  <section class="sheet" id="p-deliver">
+    ${head('第 6–7 天 / 再验证与交付说明')}
+    <div class="day-banner">
+      <div class="day-no" style="font-size:36px;padding:11px 10px">V4→5</div>
+      <div class="day-title">
+        <h2>同一件作品，再验证一次（选做）</h2>
+        <p>如果结业展演发现了新问题，就继续打磨；附一张给新用户看的“说明书”</p>
+      </div>
+    </div>
+    ${roundCard(4,'选做 · 展演后修订')}
+    ${roundCard(5,'选做 · 最终打磨')}
+    <div class="sec-h">交付说明书 <span>写给第一次拿到作品、没听过你讲课的人看</span></div>
+    <div class="write-box tall">
+      <label>你拿到它之后，第一步先做什么？成功完成时会看到什么？</label>
+      <textarea data-k="deliv.how"></textarea>
+    </div>
+    <div class="write-box tall">
+      <label>它现在还做不到什么？（坦白局限）如果卡住了怎么办？</label>
+      <textarea data-k="deliv.limit"></textarea>
+    </div>
+    <div class="write-box tall">
+      <label>哪些决定是我亲自做的，哪些部分请了 AI 或练习台模板帮忙？</label>
+      <textarea data-k="deliv.role"></textarea>
+    </div>
+    ${foot(17, TOTAL)}
+  </section>`);
+
+  // P18 结业能力护照
+  const ABILITIES = [
+    {k:'clear', name:'说清楚', tag:'需求与验收', desc:'自己写清给谁用、目标、限制、风格，以及能亲眼看见的过关动作。'},
+    {k:'split', name:'会拆解', tag:'步骤与路径', desc:'先画先后顺序，说清哪步依赖哪步、每步怎样算完成、最小版先做哪条路。'},
+    {k:'judge', name:'能判断', tag:'证据与取舍', desc:'用事实、反例或别人真实反应做判断，敢拒绝 AI 的一条建议并说出代价。'},
+    {k:'iter',  name:'敢迭代', tag:'单变量进化', desc:'同一件作品独立留 3–5 轮记录，每轮有现象、假设、只改一项、复测和取舍。'}
+  ];
+  const scoreOpts = `<option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option>`;
+
+  html.push(`
+  <section class="sheet" id="p-final">
+    ${head('结业验收 / 导师与学员共同填写')}
+    <div class="day-banner">
+      <div class="day-no" style="font-size:38px;padding:11px 12px">PASS</div>
+      <div class="day-title">
+        <h2>新问题，我能自己走多远？</h2>
+        <p>四项能力分开记分，不用总分掩盖短板 · 先对照两次陌生小题，再查真实项目</p>
+      </div>
+    </div>
+
+    <div class="legend-pill">
+      <span>0 = 暂未看到证据</span>
+      <span>1 = 提醒后做到 / 还不完整</span>
+      <span class="lv2">2 = 独立完成且有证据</span>
+    </div>
+
+    ${ABILITIES.map(a=>`
+      <div class="score-row">
+        <div class="score-top">
+          <div style="display:flex;align-items:center;gap:8px"><h3>${a.name}</h3><span class="score-tag">${a.tag}</span></div>
+          <div class="score-fields">
+            <label>起点A <select data-k="fin.${a.k}.s0">${scoreOpts}</select></label>
+            <label>换题B <select data-k="fin.${a.k}.s1">${scoreOpts}</select></label>
+            <label>项目 <select data-k="fin.${a.k}.sp">${scoreOpts}</select></label>
+            <label>提示次数 <input data-k="fin.${a.k}.hint" style="width:46px" placeholder="0"></label>
+          </div>
+        </div>
+        <p class="score-desc">${a.desc}</p>
+        <input class="ev" data-k="fin.${a.k}.ev" placeholder="写出具体证据（例如：版本号、对方原话、拒绝了 AI 什么建议）……">
+      </div>
+    `).join('')}
+
+    <div class="sec-h">现在，我能教别人哪一步？ <span>说得出来，才是真的学会了</span></div>
+    <div class="write-box short">
+      <label>有一条 AI 或别人的建议我没照做，因为证据是……</label>
+      <textarea data-k="fin.ref1"></textarea>
+    </div>
+    <div class="write-box short">
+      <label>我曾经在哪一步做错？现在我会怎么找原因？</label>
+      <textarea data-k="fin.ref2"></textarea>
+    </div>
+    <div class="write-box short">
+      <label>下一次我想自己解决的小问题、第一步动作和找谁来验：</label>
+      <textarea data-k="fin.ref3"></textarea>
+    </div>
+    <div class="write-box short" style="background:#fffdf2;border-width:2px">
+      <label>导师签字记录 / 哪一项还缺证据？约在什么时候再试一次？</label>
+      <textarea data-k="fin.mentor"></textarea>
+    </div>
+    ${foot(18, TOTAL)}
+  </section>`);
+
+  root.innerHTML = html.join('');
+
+  // 快捷导航
+  const nav = document.getElementById('quickNav');
+  const navItems = [
+    ['封面','p-cover'], ...DAYS.map(d=>[`D${d.n}`,`day-${d.n}`]), ['迭代','p-iter'], ['结业','p-final']
+  ];
+  nav.innerHTML = navItems.map(([label,id])=>`<button class="tb-btn" data-jump="${id}">${label}</button>`).join('');
+
+  // 绑定跳转
+  document.querySelectorAll('[data-jump]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const target = document.getElementById(el.dataset.jump);
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // 绑定持久化字段
+  document.querySelectorAll('[data-k]').forEach(el=>bindField(el, el.dataset.k));
+}
+
+render();
+
+document.getElementById('btnPrint').onclick = () => window.print();
+document.getElementById('btnReset').onclick = () => {
+  if(!confirm('确定清空你在本手册中填写的所有内容吗？建议先导出 JSON 备份。')) return;
+  state = {};
+  localStorage.removeItem(STORE_KEY);
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    if(el.type==='checkbox'){ el.checked=false; el.closest('.chk')?.classList.remove('checked'); }
+    else el.value='';
+  });
+  saveStatus.textContent = '已清空';
+};
+document.getElementById('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify({workbook:'7天造物型AI通识课_学员手册',version:1,data:state},null,2)],{type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = '学员造物闯关记录.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+};
+const importFile = document.getElementById('importFile');
+document.getElementById('btnImport').onclick = () => { importFile.value=''; importFile.click(); };
+importFile.onchange = () => {
+  const f = importFile.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const parsed = JSON.parse(r.result);
+      if(!parsed || typeof parsed.data !== 'object') throw 0;
+      if(!confirm('确认用这份记录覆盖当前页面填写的内容吗？')) return;
+      state = parsed.data;
+      persist();
+      document.querySelectorAll('[data-k]').forEach(el=>{
+        const v = state[el.dataset.k];
+        if(el.type==='checkbox'){ el.checked=!!v; el.closest('.chk')?.classList.toggle('checked', el.checked); }
+        else el.value = v ?? '';
+      });
+      saveStatus.textContent = '已导入记录';
+    }catch{ alert('文件格式不对，请选择本手册导出的 JSON 文件。'); }
+  };
+  r.readAsText(f);
+};
+</script>
+</body>
+</html>

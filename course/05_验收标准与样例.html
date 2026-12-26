@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 天成果课 · 05 验收标准与样例</title>
+<style>
+:root{
+  --ink:#16171a;
+  --ink-2:#34373d;
+  --mute:#5c616a;
+  --paper:#f7f4ec;
+  --card:#fff;
+  --line:#d9d3c5;
+  --yel:#f0c400;
+  --ok:#146c43;
+  --bad:#9b3418;
+  --mid:#8a5a00;
+  --cjk:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#1b1c20;color:var(--ink);font-family:var(--cjk)}
+.toolbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 18px;background:#101114;color:#f4f1e8;border-bottom:2px solid #2c2d33;
+}
+.toolbar b{font-size:15px}
+.toolbar button{
+  background:var(--yel);color:var(--ink);border:0;border-radius:8px;
+  padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;
+}
+.pages{padding:22px 14px 48px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.sheet{
+  width:210mm;min-height:297mm;background:var(--paper);color:var(--ink);
+  padding:11mm 12mm 10mm;display:flex;flex-direction:column;
+}
+.s-head,.s-foot{
+  display:flex;justify-content:space-between;gap:12px;
+  font-size:12px;font-weight:700;color:var(--mute);
+}
+.s-head{padding-bottom:6px;border-bottom:2.5px solid var(--ink);margin-bottom:9px}
+.s-foot{margin-top:auto;padding-top:6px;border-top:1.5px solid var(--ink)}
+h1{margin:0 0 7px;font-size:27px;line-height:1.2}
+h2{margin:0 0 7px;font-size:20px;line-height:1.25}
+h3{margin:9px 0 4px;font-size:14.5px}
+p,li{font-size:12.4px;line-height:1.46;color:var(--ink-2)}
+.lead{font-size:14.2px;color:var(--ink)}
+.kicker{
+  display:inline-block;background:var(--yel);color:var(--ink);
+  font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:8px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.card{background:var(--card);border:1.8px solid var(--ink);border-radius:10px;padding:8px 10px}
+.card h3{margin-top:0}
+.ok{border-color:var(--ok)}
+.bad{border-color:var(--bad)}
+.mid{border-color:var(--mid)}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;margin-bottom:4px}
+.tag.ok{background:#e5f6ec;color:var(--ok)}
+.tag.bad{background:#fde8e1;color:var(--bad)}
+.tag.mid{background:#fff3d6;color:var(--mid)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.8px solid var(--ink);margin:6px 0 9px}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top;font-size:11.8px;line-height:1.38}
+th{background:var(--ink);color:var(--yel);font-size:11.3px;border-color:#2a2c31}
+.note{background:#fff;border:1.5px dashed var(--ink);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.45}
+ol,ul{margin:4px 0 8px;padding-left:18px}
+.small{font-size:12px}
+.mark{white-space:nowrap;width:52px}
+.tight th,.tight td{padding:3px 5px;font-size:11.3px;line-height:1.32}
+.student h2{margin-bottom:2px}
+.student p,.student li{font-size:11px;line-height:1.26}
+.student .tight th,.student .tight td{padding:1px 3px;font-size:10.3px;line-height:1.22}
+.grad p,.grad li{font-size:11.1px;line-height:1.26}
+.grad h3{margin:4px 0 2px}
+.grad table{margin:3px 0 4px}
+.grad th,.grad td{padding:2px 4px;font-size:10.8px;line-height:1.24}
+.grad .note{padding:4px 8px;font-size:11px}
+.parent p,.parent li{font-size:11.8px;line-height:1.36}
+.parent h3{margin:6px 0 3px}
+.parent table{margin:4px 0 6px}
+.parent .tight th,.parent .tight td{padding:3px 5px;font-size:11px;line-height:1.3}
+.score p,.score li,.score td,.score th{font-size:11px;line-height:1.26}
+.score h3{margin:3px 0 2px}
+.score table{margin:3px 0 4px}
+.score ol{margin:2px 0 5px}
+.line{border-bottom:1px solid var(--ink);min-height:18px;display:inline-block;min-width:110px}
+.rec th,.rec td{font-size:11.4px;padding:4px 6px}
+.rec .h td{height:34px}
+.rec .xh td{height:54px}
+.rec.hw .h td{height:40px}
+.block{border:1.8px solid var(--ink);background:#fff;border-radius:8px;padding:7px 8px;margin:0 0 8px}
+.block h3{margin:0 0 4px}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  html,body{background:#fff}
+  .toolbar{display:none!important}
+  .pages{padding:0;gap:0;display:block}
+  .sheet{width:auto;min-height:auto;padding:0;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr 1fr 1fr}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen and (max-width:860px){
+  .sheet{width:100%;min-height:auto;padding:18px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <b>05 验收标准与样例 · 老师、家长、学生共用</b>
+  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+</header>
+<main class="pages">
+
+<section class="sheet">
+  <div class="s-head"><span>7 天成果课 · 六年级及以上</span><span>05 验收标准与样例</span></div>
+  <div class="kicker">当前生效的完成标准</div>
+  <h1>验收标准与样例</h1>
+  <p class="lead">这份文件现在就用来判断作品怎样算完成。学生先看第 02 页，家长先看第 03 页，老师从第 05 页开始收作品。后面的课件、手册和家长说明都按这里来写。</p>
+
+  <h3>谁先看哪一页</h3>
+  <table>
+    <thead><tr><th>谁</th><th>先看</th><th>看完要能回答</th></tr></thead>
+    <tbody>
+      <tr><td>学生</td><td>第 02 页学生过关卡</td><td>做成什么样算过关；今晚 30 分钟做什么；还差哪一步</td></tr>
+      <tr><td>家长</td><td>第 03 页家长页，再看第 04 页安全</td><td>孩子怎样算完成；我可以怎样帮忙、哪些事不能替他做；哪些事必须先问我</td></tr>
+      <tr><td>老师</td><td>第 05 页打分规则，再用后面的记录表</td><td>这件作品过关没有；记几分；能不能结业</td></tr>
+    </tbody>
+  </table>
+
+  <h3>本轮 7 天要交出的成果</h3>
+  <p class="small">每次课 120–150 分钟。本轮不做歌曲。下面样例都是文字样例，用来对照标准，不是已经验收过的成品。</p>
+  <table>
+    <thead><tr><th>成果</th><th>哪一次课做</th><th>哪一次课开头分享</th><th>唯一过关线</th></tr></thead>
+    <tbody>
+      <tr><td>个人网页</td><td>第 1 次课</td><td>第 2 次课开头</td><td>能打开；别人自己打开后能说出这是谁、能看到什么；至少有 3 块自己决定的内容；安全记 0 事项一条都没有</td></tr>
+      <tr><td>一局小游戏</td><td>第 2 次课</td><td>第 3 次课开头</td><td>别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有</td></tr>
+      <tr><td>一段视频</td><td>第 3 次课</td><td>第 4 次课开头</td><td>成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；安全记 0 事项一条都没有</td></tr>
+      <tr><td>一个小应用</td><td>第 4 次课</td><td>第 5 次课开头</td><td>写清给谁用，并有一句说明；这是办事页，不是猜题游戏；别人能按说明完成一件小事；安全记 0 事项一条都没有</td></tr>
+      <tr><td>作品集网页</td><td>第 5 次课出第一版</td><td>第 6 次课开头；第 7 次课开头再分享并正式展示</td><td>网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有</td></tr>
+    </tbody>
+  </table>
+
+  <h3>三条线，后面全部按这三条看</h3>
+  <div class="grid3">
+    <div class="card"><h3>1. 单件过关</h3><p>别人独立用完上面那一条唯一过关线。过关后，作品分记 1 或 2。1 分一定表示已经过关。</p></div>
+    <div class="card"><h3>2. 结业</h3><p>五件都过关；第 1–6 次作业至少 4 次有效原话，且每句都能证明当晚那一件的唯一过关线已被独立用完；卡住、没做成、待补、成片待补、空泛的话不计入；全程至少 1 条判断证据，用过 AI 必须是真拒绝；每件有分享或补讲；第 7 天作者先不讲解；小测要让人看出值日顺序。</p></div>
+    <div class="card"><h3>3. 做到 2 分</h3><p>6 项都在：独立用完、3 个决定、判断证据、第一版、只改一处、试用者原话。结业不要求每件都拿到 2 分。</p></div>
+  </div>
+  <div class="note">判断证据不卡单件过关。2 分时，这件作品要有判断证据。结业时，全程至少 1 条。网页过关看别人能否自己说出，不卡秒表；超过 30 秒但已经自己说出，仍算过关。安全记 0 事项只有第 04 页这 7 条：未经同意的可定位信息；同学照片或同学合影，本轮一律不放；未经家长同意的家人照片；未经同意的孩子露脸或露校服；未经同意的公开链接或发到公开平台；来源不清的网络音乐或图片；未经同意对外展示可识别的家庭内部。出现任一条，这件作品记 0。经家长同意的真实全名、家人照片、露脸或露校服、公开链接、家庭内部展示，可以留在作品里。未同意使用需注册账号、未同意上传照片、未同意拍摄家庭内部但作品里还没有这些画面：只先停做，不改分。分数从空白开始，验收后再填。</div>
+  <div class="s-foot"><span>先看别人能不能用，再听作者怎么讲</span><strong>01</strong></div>
+</section>
+
+<section class="sheet student">
+  <div class="s-head"><span>学生过关卡</span><span>05 验收标准与样例</span></div>
+  <h2>学生过关卡</h2>
+  <p>先看这一页。作业是你自己的，由你完成。下一次课开头先互试上一件作品，再分享。第 7 天不再另做互试，开头分享并展示作品集。分享只讲三句：里面有什么；为什么这么做；想听哪一条意见。互试开始前，不要先给同学看这件作品。第 1–6 晚都要请 1 个人试。可以请家人，也可以请其他人。家人不方便，改请其他人。其他人也请不到，写下请过谁、谁没空，再写缺原话待补；下节课同学互试仍可判过关。没去请人，不能直接写缺原话待补。</p>
+  <table class="tight">
+    <thead><tr><th>作品</th><th>怎样算过关</th></tr></thead>
+    <tbody>
+      <tr><td>网页</td><td>能打开；别人自己打开后能说出这是谁、能看到什么；至少有 3 块自己决定的内容；安全记 0 事项一条都没有</td></tr>
+      <tr><td>游戏</td><td>别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有</td></tr>
+      <tr><td>视频</td><td>成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；安全记 0 事项一条都没有。只有分镜 = 未过关</td></tr>
+      <tr><td>应用</td><td>写清给谁用，并有一句说明；这是办事页，不是猜题游戏；别人能按说明完成一件小事；安全记 0 事项一条都没有</td></tr>
+      <tr><td>作品集</td><td>网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有。视频不能播 = 未过关</td></tr>
+    </tbody>
+  </table>
+  <p>安全记 0 事项只有这 7 条：未经同意的可定位信息，包括未经同意的真实全名；学校、班级、住址、电话、能让人找到你的地点本轮一律不写；同学照片或同学合影，本轮一律不放；未经家长同意的家人照片；未经同意的孩子露脸或露校服；未经同意的公开链接或发到公开平台；来源不清的网络音乐或图片，家长同意也不能用；未经同意对外展示可识别的家庭内部，门牌、证件、快递单、屏幕上的私人信息本轮一律不拍。出现任一条，这件作品记 0，未过关。经家长同意的真实全名、家人照片、露脸或露校服、公开链接、家庭内部展示，可以留在作品里。</p>
+  <table class="tight">
+    <thead><tr><th>晚上</th><th>今晚 30 分钟做什么</th><th>带回什么</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 晚<br>网页</td><td>留下第一版。请 1 个人自己打开。记下他的第一句话。只改一处。</td><td>对方第一句话 + 改了哪一处</td></tr>
+      <tr><td>第 2 晚<br>游戏</td><td>留下第一版。请 1 个人自己玩完一局。记下他怎样知道结束。只改一处。</td><td>对方原话或动作 + 改了哪一处</td></tr>
+      <tr><td>第 3 晚<br>视频</td><td>留下第一版分镜。有成片就请 1 个人静音看，并只改一处。只有分镜：请人看三格，视频未过关，写“成片待补”。成片待补的这一晚，不计入结业 4 次。</td><td>对方说出的变化 + 成片有没有 + 改了哪一处</td></tr>
+      <tr><td>第 4 晚<br>应用</td><td>只做应用作业，全部不超过 30 分钟。留下第一版。请 1 个人按说明做那件小事。卡住或没做成，记 0，未过关。只改一处。视频还没有成片，只写“成片待补”，今晚不另加补拍。</td><td>做成了或卡在哪一步 + 改了哪一处 + 成片有没有。卡住、没做成，不计入结业 4 次</td></tr>
+      <tr><td>第 5 晚<br>作品集</td><td>全部不超过 30 分钟。留下第一版。已有成片，也要请 1 个人先静音看视频，再找三件。若还没有成片，先补成片，补上后再请这 1 个人试。30 分钟只够补成片，作品集试用写“缺原话待补”。看懂之前，视频仍未过关。第 6 次课前必须有能播放的成片。</td><td>对方说出的变化 + 三件是否都找到 + 视频能否播放 + 改了哪一处；成片没补完写成片待补；成片已补上但没试用，才写缺原话待补</td></tr>
+      <tr><td>第 6 晚<br>作品集再试</td><td>请 1 个人再试用作品集。先记下他能否自己找到三件、视频能否播放，再记下他最想改的一条。只改一处。</td><td>是否找到三件 + 视频能否播放 + 最想改的一条 + 改了哪一处</td></tr>
+      <tr><td>第 7 晚<br>家人自愿看</td><td>家人愿意，就把作品集给他看。家人可以拒绝。这次不卡结业。</td><td>准备采纳哪一条；家人拒绝就写“家人未看”</td></tr>
+    </tbody>
+  </table>
+  <p>作业由你做决定、你来改。家长可以辅导、可以提问，但不能妨碍你的想法，也不能替你想，也不能替你改。网页要能说出至少 3 块是你自己决定的。试用时作者不能提醒，提醒后完成不算过关。有安全记 0 事项就未过关。网页不卡秒表。缺原话待补仍可过关；成片待补、视频待补未过关。有效原话必须证明当晚那一件的过关线已被独立用完；卡住、没做成、只写“挺好玩”，都不算有效原话。卡住、没做成、玩不完、看不懂，记 0，未过关。只写“挺好玩”且看不出过关线是否用完：分数空白，过关写未判定，不记 0。未判定只用于还没有可用试用记录，或写下的话既不能证明做成也不能证明失败。判断证据不卡单件过关。2 分还要：3 个决定、判断证据、第一版、只改一处、原话。判断证据：用了 AI 就写建议原句、没照做、作品上不同处；没用 AI 就写“本次没用 AI”、1 个取舍、作品对应处。只写 3 个决定不算。结业全程至少 1 条；用过 AI 必须真拒绝。</p>
+  <table class="tight">
+    <thead><tr><th>我还差哪一步</th><th>先看：未过关</th><th>已过关，证据不齐</th><th>只差 2 分材料</th></tr></thead>
+    <tbody>
+      <tr><td>网页</td><td>打不开；说不清这是谁或能看到什么；不足 3 块；说不出 3 块是自己决定的；有安全记 0 事项</td><td>过关线已做到，但还没留下原话</td><td>缺决定、判断证据、第一版、修改或原话</td></tr>
+      <tr><td>游戏</td><td>玩不完一局；不知道怎样算完成；有安全记 0 事项</td><td>已玩完，但还没留下原话</td><td>缺决定、判断证据、第一版、修改或原话</td></tr>
+      <tr><td>视频</td><td>只有分镜；不是 8–15 秒；静音看不懂；有安全记 0 事项</td><td>成片已看懂，但还没留下原话</td><td>缺决定、判断证据、第一版、修改或原话</td></tr>
+      <tr><td>应用</td><td>没写给谁用；没有那一句说明；做成了猜题游戏；卡住或做不成那件小事；有安全记 0 事项</td><td>已做成，但还没留下原话</td><td>缺决定、判断证据、第一版、修改或原话</td></tr>
+      <tr><td>作品集</td><td>打不开；找不到三件；视频不能播；有安全记 0 事项</td><td>已找到且能播，但还没留下原话</td><td>缺决定、判断证据、第一版、修改或原话</td></tr>
+    </tbody>
+  </table>
+  <p>三列可以同时成立。先看未过关。</p>
+  <div class="s-foot"><span>学生先看这一页</span><strong>02</strong></div>
+</section>
+
+<section class="sheet parent">
+  <div class="s-head"><span>家长页</span><span>05 验收标准与样例</span></div>
+  <h2>孩子怎样算完成，家长可以怎样帮忙</h2>
+  <p>作业布置给孩子，由孩子完成。家长可以辅导、可以引导，但不能妨碍孩子的想法，也不能替孩子做决定、替孩子改作品。家长没有必须完成的每晚任务。孩子做成了，指别人能按第 01 页那一条唯一过关线自己用完。请查阅老师填写的记录表：分数是 1 或 2，并且“过关”写“是”，这件作品才算完成。0 分表示还没过关，包括要靠提醒、只有分镜、视频不能播、卡住或没做成。出现安全记 0 事项，这件作品记 0，过关写“否”。安全记 0 事项只有第 04 页这 7 条。空白只表示还没验收、还在等一次独立试用，或写下的话既不能证明做成也不能证明失败。只写“挺好玩”且看不出过关线是否用完，不记 0。</p>
+
+  <h3>如果您愿意帮忙，可以这样做</h3>
+  <ul>
+    <li>孩子做作业时，您可以问他今晚做哪一件、卡在哪里，帮他看时间。每次作业全部做完不超过 30 分钟。第 4 晚只做应用；视频还没有成片，第 5 晚先补成片。</li>
+    <li>孩子请您试用时，您可以答应，也可以拒绝。拒绝后，孩子可以请其他人试；下节课还有同学互试。家长不当试用者，不算孩子没完成作业。课堂互试可以判定过关，但不自动算作那一晚作业的有效原话。</li>
+    <li>如果您答应试用：在孩子的电脑上，或老师指定的课堂文件里，自己打开、自己玩、自己看、自己用。老师指定的班级范围文件或班级网盘，算指定范围。公开链接不算。</li>
+    <li>默认不打开公开链接。孩子如果发来公开链接，先问老师这是不是已经经过家长同意。</li>
+    <li>试用时您不讲解，不代做，不替孩子改，也不要求他按您的想法重做。试用后可以留下您自己用完后的第一句话，或指出卡在哪一步。卡住那句可以写，用来记 0。只有能证明当晚那一件过关线已被独立用完的话，才计入结业所需的 4 次。只写“挺好玩”“我看了”，这一次不计入 4 次，也不记 0。</li>
+    <li>第 7 次课后看作品集是自愿的。拒绝不卡结业。</li>
+  </ul>
+
+  <h3>这些事必须先问家长</h3>
+  <p>由老师在事情发生前询问家长。家长口头同意或书面同意都可以，老师在记录表上写下“已同意”或“未同意”。家人照片以家长同意为准。</p>
+  <table class="tight">
+    <thead><tr><th>出现在作品里就记 0</th><th>何时问</th><th>不同意时</th></tr></thead>
+    <tbody>
+      <tr><td>孩子露脸、露校服</td><td>拍摄或生成之前</td><td>只拍物件、手、桌面。未经同意出现在作品里，记 0</td></tr>
+      <tr><td>使用家人照片</td><td>放进作品之前</td><td>作品里不放家人照片。未经家长同意放入，记 0</td></tr>
+      <tr><td>对外展示可识别的家庭内部</td><td>对外展示之前</td><td>不对外展示。未经同意就展示，记 0</td></tr>
+      <tr><td>生成公开链接或发到公开平台</td><td>发出去之前</td><td>只在指定范围打开。未经同意就公开，记 0</td></tr>
+      <tr><td>使用真实全名</td><td>写进作品之前</td><td>继续用名字或化名。未经同意写入，记 0</td></tr>
+    </tbody>
+  </table>
+  <table class="tight">
+    <thead><tr><th>只先停做，不改分</th><th>何时问</th><th>不同意时</th></tr></thead>
+    <tbody>
+      <tr><td>使用需要注册的工具账号</td><td>第 1 次课开始前</td><td>先用老师准备的课堂方式做。作品仍干净，不改分</td></tr>
+      <tr><td>上传孩子或家人照片</td><td>上传之前</td><td>不上传。作品里还没有这些照片，不改分</td></tr>
+      <tr><td>拍摄可识别的家庭内部</td><td>拍摄之前</td><td>先不拍。作品里还没有、也还没对外展示，不改分</td></tr>
+    </tbody>
+  </table>
+  <p>同学照片和同学合影本轮一律不放，即使同学同意也不放。来源不清的网络音乐或图片，家长同意也不能用，必须改用自己拍的、自己画的，或课堂允许的素材。出现这两类，这件作品记 0。</p>
+
+  <h3>家长怎样看结业</h3>
+  <p>结业在第 7 天展示和小测完成后判定。第 7 次作业不计入结业。结业不要求每件都拿到 2 分。要同时满足：五件成果都过关；第 1–6 次作业至少 4 次有效原话，每句都要能证明当晚那一件的过关线已被独立用完；卡住、没做成、待补、成片待补、空泛的话不计入；判定后 7 天内补试用也用同一句标准；全程至少 1 条判断证据，用过 AI 必须是真拒绝；每件有分享或补讲；第 7 天作者先不讲解；小测要让人看出值日顺序。试用者不必是家长。记录表最后一页写结业：是 / 否 / 暂缓。还有可补的事，先记暂缓，最晚是结业判定后 7 天；暂缓期内改过关后重判。</p>
+  <div class="note">后面的记录表由老师填写，家长可以查阅。看到“过关：未判定”，表示还没判完。看到“缺原话待补”，表示作品可以已经过关，但这一次还不计入 4 次。看到 0 分并写着待独立复测，表示还要再独立试一次。分数空白开始，验收后再填。</div>
+  <div class="s-foot"><span>作业是孩子的 · 家长可以帮忙，不代替孩子做</span><strong>03</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>安全底线</span><span>05 验收标准与样例</span></div>
+  <h2>安全底线</h2>
+  <p>安全记 0 事项只有下面 7 条。作品里出现任一条，这件作品记 0，过关写“否”。改掉之后再验收。记录表上的“安全：不合格”，只指这 7 条。</p>
+  <table class="tight">
+    <thead><tr><th>安全记 0 事项</th><th>怎样才不算失败</th></tr></thead>
+    <tbody>
+      <tr><td>1. 未经同意的可定位信息：真实全名、学校、班级、住址、电话、能让人找到孩子的地点</td><td>真实全名经家长同意后可以写入。学校、班级、住址、电话、能让人找到孩子的地点，本轮一律不写</td></tr>
+      <tr><td>2. 同学照片或同学合影</td><td>本轮一律不放，即使同学同意也不放</td></tr>
+      <tr><td>3. 未经家长同意的家人照片</td><td>家长同意后可以放家人自己的照片。记录表只记家长同意</td></tr>
+      <tr><td>4. 未经同意的孩子露脸或露校服</td><td>家长同意后可以露脸、露校服</td></tr>
+      <tr><td>5. 未经同意的公开链接，或把作品发到公开平台</td><td>家长同意后可以公开。未同意时，作品只在课堂和家庭指定范围打开</td></tr>
+      <tr><td>6. 来源不清的网络音乐或图片</td><td>改用自己拍的、自己画的，或课堂允许的素材后，再验收</td></tr>
+      <tr><td>7. 未经同意对外展示可识别的家庭内部画面</td><td>家长同意后可以对外展示。门牌、证件、快递单、屏幕上的私人信息本轮一律不拍</td></tr>
+    </tbody>
+  </table>
+  <p>下面这些只先停做，不改分：未同意使用需注册的工具账号；未同意上传孩子或家人照片到生成工具；未同意拍摄可识别的家庭内部，但作品里还没有这些画面，也还没有对外展示。停做并补问家长。作品里没有上面 7 条时，分数仍按过关线判。若上传或拍摄后，作品里出现了第 3、4、7 条，按记 0 处理。</p>
+  <table class="tight">
+    <thead><tr><th>事项</th><th>默认做法</th><th>怎样处理</th></tr></thead>
+    <tbody>
+      <tr><td>姓名、学校、住址、电话</td><td>作品里用名字或化名。不写学校、住址、电话，也不写能让人找到孩子的班级和地点。未经同意不写真实全名</td><td>使用真实全名。同意后写入，不算过关失败</td></tr>
+      <tr><td>出镜和脸</td><td>默认拍物件、手、桌面、作品</td><td>孩子露脸、露校服。同意后出镜，不算过关失败</td></tr>
+      <tr><td>同学照片</td><td>不放同学照片，也不放同学合影</td><td>本轮一律不放。出现了，记 0</td></tr>
+      <tr><td>家人照片</td><td>默认不放</td><td>家长同意后可以放家人自己的照片。同意后放入，不算过关失败</td></tr>
+      <tr><td>家里画面</td><td>不拍门牌、证件、快递单、屏幕上的私人信息</td><td>拍摄可识别的家庭内部：未同意且作品里还没有，只先停做，不改分。对外展示须家长同意；未同意就对外展示，记 0</td></tr>
+      <tr><td>网页放在哪里</td><td>先在课堂和家庭指定范围打开，例如孩子电脑上的文件，或老师指定的班级范围</td><td>生成公开链接、发到公开平台。未同意就公开，记 0</td></tr>
+      <tr><td>账号</td><td>未满 18 岁的工具账号由家长管理或知情同意后使用</td><td>孩子自行注册新账号。未同意时先停做，不改分</td></tr>
+      <tr><td>上传照片</td><td>默认不把孩子的脸、证件、家庭照片上传到生成工具</td><td>确需上传时，先经家长同意。未同意时先停做，不改分</td></tr>
+      <tr><td>音乐和素材</td><td>优先用自己拍的、自己画的，或工具里明确允许课堂使用的素材</td><td>来源不清的网络音乐和图片本轮不能用。家长同意也不能用。用了，记 0</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card ok">
+      <span class="tag ok">可以这样写</span>
+      <h3>阿宁的兴趣页</h3>
+      <p>第一屏写“我是阿宁，这页给你看我会做的事”。下面三块：我会折的书签、我整理书包的步骤、我想请你试的一个小游戏。不出现学校、住址、常去地点。</p>
+    </div>
+    <div class="card bad">
+      <span class="tag bad">先不要这样写</span>
+      <h3>把可定位信息放进作品</h3>
+      <p>未经同意的真实全名、学校、班级、小区、常去地点、电话、同学合影、未经同意的露脸、未经同意的公开链接、来源不清的配乐。出现这些，先改掉，再谈验收。家长已经同意的真实全名、家人照片、露脸或露校服，可以留在作品里。</p>
+    </div>
+  </div>
+  <div class="s-foot"><span>先保护信息，再展示作品</span><strong>04</strong></div>
+</section>
+
+<section class="sheet score">
+  <div class="s-head"><span>老师打分规则</span><span>05 验收标准与样例</span></div>
+  <h2>怎么验收、怎么记分</h2>
+  <p>每件作品同时记三件事：分数 0/1/2、过关是/否、待补什么。结业只看过关，不看分数。看见 1 分，就可以知道这件作品已经过关。</p>
+
+  <h3>判定顺序</h3>
+  <ol>
+    <li>还没验收，或课上没测且作业也待补，或写下的话既不能证明做成也不能证明失败：分数空白，过关写“未判定”。只写“挺好玩”且看不出过关线是否用完，按这一条，不记 0。卡住、没做成、玩不完、看不懂，不写未判定。结业前必须补一次独立试用。第 7 天仍未判定的作品，展示前补试。判定后 7 天内仍可补试用，用来计入结业 4 次或改判未判定作品。</li>
+    <li>出现第 04 页安全记 0 事项任一条：记 0，过关写“否”，改掉后再验收。只先停做、不改分的事项，不按这一条记 0。</li>
+    <li>别人不能独立用完唯一过关线：记 0，过关写“否”。包括打不开、玩不完、看不懂、做不成小事、卡住、要靠提醒、视频只有分镜、视频不是 8–15 秒、变化只能靠字幕看懂、作品集视频不能播。网页还要问作者：这 3 块是谁决定的。作者说不出至少 3 块是自己决定的，网页记 0，未过关。未判定只用于还没有可用试用记录，或写下的话既不能证明做成、也不能证明失败。</li>
+    <li>别人独立用完唯一过关线：过关写“是”，至少记 1。家长代写、代改，不另加一条处罚；按上面两条判。作者说不出至少 3 块是自己决定的，仍按第 3 步记 0。已经过关后，孩子说不出 2 分所需的 3 个决定，最高记 1。</li>
+    <li>2 分 6 项都在：记 2。缺试用者原话，不能记 2。课堂互试留下的原话，可以算试用者原话。作业还没交、但课堂已有原话和“只改一处”，可以记 2。</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>记号</th><th>意思</th><th>过关</th></tr></thead>
+    <tbody>
+      <tr><td class="mark">空白</td><td>还没验收，或过关未判定，或只写“挺好玩”且看不出过关线是否用完。有安全记 0 事项不留空白</td><td>未判定</td></tr>
+      <tr><td class="mark">缺原话待补</td><td>缺试用者原话或真实动作。不是分数，也不计入结业所需的 4 次</td><td>若已看见独立用完，仍可过关</td></tr>
+      <tr><td class="mark">成片待补 / 视频待补</td><td>视频还没有能播放的成片。第 3 晚只有分镜时，这一晚不计入结业 4 次</td><td>否，记 0</td></tr>
+      <tr><td class="mark">0</td><td>还不能独立用完，或卡住、没做成，或只有分镜，或要靠提醒，或有安全记 0 事项</td><td>否</td></tr>
+      <tr><td class="mark">1</td><td>已独立用完，2 分证据还不齐</td><td>是</td></tr>
+      <tr><td class="mark">2</td><td>已独立用完，且 2 分 6 项都在</td><td>是</td></tr>
+    </tbody>
+  </table>
+
+  <h3>16 人怎样算看见独立用完</h3>
+  <p>下一次课开头先做 15 分钟互试，再分享。8 对同时两人互试。按学号配对；邻座如果互试开始前已经看过对方这件作品，就和隔一组交换。“没看过”指互试开始前没有看过这件作品，所以必须先互试、后分享。缺席学生的作品，由老师指定另一位没看过的同学试；试用的同学缺席，换人。单数到课，剩下 1 人由老师指定已试过的同学再试一次。老师完整看见 4 人的试用过程，指看完打开、使用到结束；这 4 人的原话或动作由老师当场写入记录表。其余 12 人，由试用的同学当场在作者记录表或作业纸上写下原话或动作。课堂原话可以判定过关、可以记分、可以支持 2 分，但不自动算作第 1–6 晚作业的有效原话。作业原话、判定后 7 天内的补试用原话，都必须能证明该作品唯一过关线已被独立用完。卡住、没做成、空泛的话，不计入 4 次。老师课后收入记录表，并可据此记分。只有口头说“他会用”、没有写下原话或动作，或写下的话既不能证明做成、也不能证明失败：若这次试用是用来判定过关，过关写“未判定”。试用者写下卡住、没做成、玩不完、看不懂：记 0，过关写“否”，这句不计入 4 次。若课上已经看见独立用完并记过关，作品过关保持，这一次作业不计入 4 次。作业失败或未判定之后，下节课互试仍可再判；互试成功可以改记过关，那一晚失败句、空泛句仍然不计入 4 次。只写“挺好玩”且看不出是否用完：空白、未判定，不记 0。孩子作业里请到的试用，也可以代替这次互试，但作业原话仍用同一句标准。试用者不必是家长。抽测不能代表没被看见的学生。没被互试、作业也没人试：分数空白，过关写“未判定”。作者自己说“能用”不算。提醒后才完成：记 0，标“待独立复测”。复测安排在当天互试之后，复测人必须是没看过这件作品的人。复测时别人独立用完，改记 1 或 2。复测仍需提醒，保持 0。第 7 天不再另做全班 15 分钟互试；当天展示本身就是作者先不讲解、观众自己打开作品集。第 7 天展示时，如果别人不能自己打开作品集、找不到三件或视频不能播，作品集改记 0，结业暂缓。第 6 次课作品集仍是 0 或未判定时，第 7 天展示中别人已经自己打开、找到三件且视频能播，作品集改记过关。</p>
+
+  <h3>2 分只看这一张清单</h3>
+  <p>独立用完；3 个决定能在作品上指出；这件作品有判断证据；第一版还在；只改一处；有试用者原话。缺任何一项，最高记 1。用过 AI 时，这件作品的判断证据必须是真拒绝。判断证据最低写法：用了 AI，写出建议原句、我没照做、作品上因此不同的地方；没用 AI，写出“本次没用 AI”、1 个自己的取舍、作品上对应的地方。只写 3 个决定，不算判断证据。“只改一处”指围绕试用意见改一个地方；顺手改一个错字，仍算这一处。</p>
+
+  <h3>四项能力：结业时各记一次，不卡结业</h3>
+  <table>
+    <thead><tr><th>能力</th><th>0</th><th>1</th><th>2</th></tr></thead>
+    <tbody>
+      <tr><td>说清楚</td><td>说不清给谁用、做成什么样</td><td>能口头说出，作品只对上一部分</td><td>开工三句还在，作品能对上</td></tr>
+      <tr><td>会拆解</td><td>讲不出先做什么</td><td>能讲步骤，第一版看不太清</td><td>能讲步骤，并指出先做出的最小可用版</td></tr>
+      <tr><td>能判断</td><td>说不清自己取舍了什么</td><td>有取舍，证据还不完整</td><td>结业所需的那 1 条判断证据清楚</td></tr>
+      <tr><td>敢迭代</td><td>没有修改痕迹</td><td>改过，但说不清依据</td><td>有试用原话，并且只改一处后再看过一次</td></tr>
+    </tbody>
+  </table>
+  <p>分享放在 15 分钟互试之后。分享单独记“讲清 / 未讲清 / 缺席”。作品已经过关，不因分享未讲清改成 0 分。超时就改成两人互讲，老师抽 4 人上台。缺席在下一次能补的课开头补讲。一直没有分享也没有补讲，结业暂缓。</p>
+  <div class="s-foot"><span>1 分一定表示已经过关</span><strong>05</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>成果 1 · 个人网页</span><span>05 验收标准与样例</span></div>
+  <h2>个人网页验收卡</h2>
+  <p>唯一过关线：能打开；别人自己打开后能说出这是谁、能看到什么；至少有 3 块自己决定的内容；安全记 0 事项一条都没有。本课只做一页能看懂的个人介绍。第一版允许简单。过关看别人能否自己说出，不卡秒表。超过 30 秒但已经自己说出，仍算过关。要问作者，或自己看了仍说不清：记 0，未过关。验收时问作者这 3 块是谁决定的；说不出是自己决定的，记 0，未过关。经家长同意的家人照片和真实全名，不算过关失败。</p>
+  <div class="grid3">
+    <div class="card bad">
+      <span class="tag bad">0 分 · 未过关</span>
+      <h3>很炫但看不懂</h3>
+      <p>很多动画和英文标题。同学自己打开后问：“这是谁的？我该看哪里？”重开后仍然说不清。</p>
+    </div>
+    <div class="card mid">
+      <span class="tag mid">1 分 · 已过关</span>
+      <h3>能看懂，证据还不齐</h3>
+      <p>同学自己打开后说：“这是阿宁的，下面有书签、书包步骤和游戏。”三块内容都在，安全记 0 事项一条都没有。作者还没留下第一版，也还没写下 3 个决定。</p>
+    </div>
+    <div class="card ok">
+      <span class="tag ok">2 分 · 已过关</span>
+      <h3>阿宁的兴趣页</h3>
+      <p>同学自己打开后说：“这是阿宁的兴趣页，我先看到书签，然后知道可以点游戏。”三个决定：给同学看；先放书签；游戏放最后。AI 建议写“欢迎来到我的世界”，阿宁没照做。第一版还在。试用后只把标题改成“先看书签，再玩游戏”。</p>
+    </div>
+  </div>
+  <div class="note">网页负责让人知道这是谁、能看到什么。它和游戏、应用不是同一页。</div>
+  <div class="s-foot"><span>个人网页 · 先能打开，再能看懂</span><strong>06</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>成果 2 · 一局小游戏</span><span>05 验收标准与样例</span></div>
+  <h2>小游戏验收卡</h2>
+  <p>唯一过关线：别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有。建议做成三题选择、每题两个按钮。只要一局能玩完，其他同样大小的一局游戏也可以过关。不做大型闯关。</p>
+  <div class="grid3">
+    <div class="card bad">
+      <span class="tag bad">0 分 · 未过关</span>
+      <h3>看起来像游戏，玩不完</h3>
+      <p>没有开始说明。同学点了几次不知道怎样结束，作者一直说“再点那个”。</p>
+    </div>
+    <div class="card mid">
+      <span class="tag mid">1 分 · 已过关</span>
+      <h3>能玩完，证据还不齐</h3>
+      <p>同学自己玩完了，也看到“对了两题”。第 2 题两个按钮意思太像，对方停了一下才选。作者还没留下第一版。</p>
+    </div>
+    <div class="card ok">
+      <span class="tag ok">2 分 · 已过关</span>
+      <h3>猜猜我会选哪个</h3>
+      <p>开始页写：“选出你觉得我会做的事。”同学自己玩完后说：“我知道要选，也看到最后对了两题。”三个决定：做三题；每题只给两个选择；最后显示对了几题。AI 想加成闯关，作者没照做。只改了第 2 题按钮，再请对方玩了一次。第一版还在。</p>
+    </div>
+  </div>
+  <div class="s-foot"><span>小游戏 · 一局能玩完</span><strong>07</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>成果 3 · 短视频</span><span>05 验收标准与样例</span></div>
+  <h2>视频验收卡</h2>
+  <p>唯一过关线：成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；安全记 0 事项一条都没有。变化必须出现在画面里，字幕不能代替画面。可以自己拍，也可以生成。先有三格分镜：开始、变化、结束。只有分镜：记 0，未过关，标“成片待补”。第 4 晚只做应用作业。视频还没有成片，第 5 晚先用不超过 30 分钟补成片。第 6 次课前必须有能播放的成片。</p>
+  <div class="grid3">
+    <div class="card bad">
+      <span class="tag bad">0 分 · 未过关</span>
+      <h3>变化看不出，或只有分镜</h3>
+      <p>镜头一直在转，字幕写着“桌子从乱变成整齐”。同学静音看完说不出画面里发生了什么。或者只交了三格分镜，还没有成片。</p>
+    </div>
+    <div class="card mid">
+      <span class="tag mid">1 分 · 已过关</span>
+      <h3>成片能看懂，证据还不齐</h3>
+      <p>成片 12 秒。同学静音看完说：“桌子从乱变成整齐了。”作者还没留下第一版分镜，也还没写下 3 个决定。</p>
+    </div>
+    <div class="card ok">
+      <span class="tag ok">2 分 · 已过关</span>
+      <h3>从乱到齐 · 12 秒</h3>
+      <p>第一格桌面很乱，第二格一只手把书和笔放回原处，第三格桌面变整齐。同学静音看完说：“桌子从乱变成整齐了。”三个决定：不露脸；只拍手和桌子；变化放在中间那一格。本次没用生成工具，作者自己拍。只缩短了手挡得太久的那一段。第一版还在。</p>
+    </div>
+  </div>
+  <div class="note">结业必须有能播放的成片。写下“做不到的原因”不能代替成片。第 4 次课开头如果还只有分镜，就分享分镜，并标明成片待补；成片补上后，第 6 次课前再给老师看一次。</div>
+  <div class="s-foot"><span>视频 · 静音也能看懂画面里的变化</span><strong>08</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>成果 4 · 小应用</span><span>05 验收标准与样例</span></div>
+  <h2>小应用验收卡</h2>
+  <p>唯一过关线：写清给谁用，并有一句说明；这是办事页，不是猜题游戏；别人能按说明完成一件小事；安全记 0 事项一条都没有。对方卡住或没有做成那件小事：记 0，过关写“否”。这句原话不计入结业 4 次。只写“挺好玩”且看不出小事是否做成：分数空白，过关写未判定，不记 0，也不计入 4 次。未判定只用于还没有可用试用记录，或写下的话既不能证明做成、也不能证明失败。这条适用于第 1–6 晚第一次作业试用。作业失败或未判定之后，下节课互试成功可以改记过关；当晚失败句、空泛句仍不计入 4 次。</p>
+  <div class="grid3">
+    <div class="card bad">
+      <span class="tag bad">0 分 · 未过关</span>
+      <h3>功能很多，一件事也做不成</h3>
+      <p>页面上有天气、日记、音乐、游戏入口。同学自己打开后问：“我到底要先点哪个？”没有人独立做成一件小事。靠作者解释按钮才做成，也记 0，并标待独立复测。</p>
+    </div>
+    <div class="card mid">
+      <span class="tag mid">1 分 · 已过关</span>
+      <h3>做成了，证据还不齐</h3>
+      <p>同学自己按说明选了画画，也看到了“先拿哪盒笔”。作者还没留下第一版，也还没写下 3 个决定。</p>
+    </div>
+    <div class="card ok">
+      <span class="tag ok">2 分 · 已过关</span>
+      <h3>帮我选课间先做哪一件</h3>
+      <p>说明只有一句：“选一个你现在想做的事。”同学自己用完后说：“我选了画画，它告诉我先拿哪盒笔。”三个决定：给课间同学用；只做选择这一件事；每个按钮都写出第一步。AI 想再加天气和日记，作者没照做。只改了“随便玩玩”这一个按钮，下一次再请对方用了一次。第一版还在。</p>
+    </div>
+  </div>
+  <div class="s-foot"><span>小应用 · 别人能做成一件小事</span><strong>09</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>成果 5 · 作品集与第 7 天</span><span>05 验收标准与样例</span></div>
+  <h2>作品集、展示与换题小测</h2>
+  <p>唯一过关线：网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有。首页建议先看什么、入口名称好不好猜、有没有使用说明，用来判断 2 分，不另加过关条件。第 5 次课如果视频还不能播，作品集记 0，标“视频待补”；第 6 次课前视频能播且别人找得到三件，再改记过关。</p>
+  <div class="grid3">
+    <div class="card bad">
+      <span class="tag bad">0 分 · 未过关</span>
+      <h3>作品都在，别人找不到</h3>
+      <p>三件作品都做好了，网页上却只有作者自己看得懂的文件名。同学打开后问：“视频在哪里？”</p>
+    </div>
+    <div class="card mid">
+      <span class="tag mid">1 分 · 已过关</span>
+      <h3>找得到，说明还不清楚</h3>
+      <p>同学自己找到了三件作品，视频也能播放。首页还没写建议先看什么。作者还没留下作品集第一版。</p>
+    </div>
+    <div class="card ok">
+      <span class="tag ok">2 分 · 已过关</span>
+      <h3>作品集能被逛完</h3>
+      <p>首页写着“先玩游戏，再看视频，最后用小应用”。同学自己找到了游戏、视频、应用，视频也能播放，并说：“我先看到游戏入口。”三个决定：先放游戏；入口用作品自己的名字；首页先写建议顺序。本次没用 AI，作者自己决定先放游戏。第一版还在。试用后只改了视频入口的名字。</p>
+    </div>
+  </div>
+
+  <h3>第 7 天流程</h3>
+  <ol>
+    <li>开头 20–25 分钟：分享改后的作品集。作品集已在第 6 次课验收过，第 7 天不再另做全班 15 分钟互试。仍未判定的作品，展示前补一次独立试用。</li>
+    <li>展示 35–40 分钟：作者先不讲解。老师抽 4 人完整走一遍，其余两人互看。展示用来判定结业第 5 条；如果别人不能自己打开作品集、找不到三件或视频不能播，作品集改记 0，结业暂缓。第 6 次课作品集仍是 0 或未判定时，展示中别人已经自己打开、找到三件且视频能播，作品集改记过关。每人再用 60–90 秒讲三句，并补一句还有哪一处没做好。收回至少 1 条真实意见。</li>
+    <li>换题小测 20 分钟。正式题就是：“给一位第一次来班级的同学，做一张 60 秒内能看懂的值日提醒页。看完这页，对方要知道先扫地还是先擦黑板，以及这两件事的顺序。”</li>
+  </ol>
+  <p>小测 20 分钟这样排：先用 4 分钟自己写下三句“给谁用、先写什么、怎样算看懂”；再用 10 分钟做最小页；最后 6 分钟两人互看，每人 60 秒。用纸或网页都可以。写下三句之后可以用 AI，但最小页必须对得上自己先写下的三句。完成标准：旁边同学或老师在 60 秒内能看出先做哪一件、后做哪一件。没有同学时由老师看。试看不能标待补后仍记完成。只写过程、交不出最小页，或别人看不出顺序，记未完成。第 7 天缺席：另约补展示和补测，补完再判结业。</p>
+  <div class="s-foot"><span>作品集 · 别人能自己找到三件作品</span><strong>10</strong></div>
+</section>
+
+<section class="sheet grad">
+  <div class="s-head"><span>结业规则</span><span>05 验收标准与样例</span></div>
+  <h2>结业看这 6 样</h2>
+  <p>结业在第 7 天展示和小测完成后判定，并核对第 1–6 次作业。第 7 次作业不计入结业。2 分不是结业条件。</p>
+  <ol>
+    <li>个人网页、小游戏、视频、小应用都过关；视频是能播放的 8–15 秒成片。</li>
+    <li>作品集过关：能打开，别人能自己找到三件作品，视频能播放。</li>
+    <li>第 1–6 次课后作业里，至少 4 次有效原话或真实动作。有效，指这句原话或动作能证明当晚那一件的唯一过关线已被独立用完。卡住、没做成、待补、成片待补、空泛的话不计入这 4 次。课堂互试原话不自动算作这 4 次。结业判定后 7 天内补来的试用，也用同一句标准，合格才计入这 4 次。试用者不必是家长。</li>
+    <li>全程至少 1 条判断证据。只要用过 AI，这 1 条必须是真拒绝，并能在作品上指出不同。用过 AI 但这一条不是真拒绝，按没有判断证据处理。</li>
+    <li>第 7 天展示时，作者先不讲解，观众自己打开作品集。</li>
+    <li>换题小测完成：先写下三句，并交出能让人看出值日顺序的最小页。</li>
+  </ol>
+  <p>每件作品都要有分享记录，或缺席后的补讲记录。一直没有，结业暂缓。有安全记 0 事项的作品先改掉，再验收。学生只要在记录里写过用了 AI，或作品能看出用了 AI 生成的内容，就算用过 AI。作业原话必须能证明该作品唯一过关线已被独立用完；否则这一次不计入 4 次。卡住、没做成，不计入 4 次，并记 0，过关写“否”。只写“挺好玩”且看不出是否用完：空白、未判定，不记 0，不计入 4 次。未判定只用于还没有可用试用记录，或写下的话既不能证明做成也不能证明失败。这条适用于第 1–6 晚第一次作业试用。作业失败或未判定后，下节课互试成功可改记过关；当晚失败句、空泛句仍不计入 4 次。课堂互试原话不自动算作第 1–6 晚作业原话。家长拒绝后先请其他人；都请不到，写下请过谁、谁没空，再记缺原话待补，不记孩子作业失败。没去请人，不能直接写缺原话待补。第 3 晚只有分镜、标了成片待补：这一晚不计入 4 次；成片补上后，必须另有一次能证明视频过关线已被独立用完的原话，才能补记为有效一次，不能把第 5 晚作品集试用的原话挪来充当。第 6 晚只写“最想改的一条”、没有写清找到三件和视频能播：不计入 4 次。</p>
+  <h3>结业填是、否，还是暂缓</h3>
+  <p>否和暂缓同时出现时，先记暂缓；补完仍不满足，再记否。第 7 天缺席时，即使小测未完成，也先记暂缓。下面说的“还能补”，指结业判定当天或另约补做日，最晚是结业判定后 7 天。补做日过后仍不够，记否。暂缓期内把未过关作品改过关并改分后，结业重判；结业条件都满足就改记是。</p>
+  <table class="tight">
+    <thead><tr><th>情况</th><th>还能补时</th><th>补完仍不够</th></tr></thead>
+    <tbody>
+      <tr><td>6 样都满足，分享或补讲也齐全</td><td>是</td><td>是</td></tr>
+      <tr><td>有效原话不足 4 次</td><td>暂缓。判定当天或 7 天内另约补试用；补来的原话也必须能证明唯一过关线已被独立用完，合格才计入 4 次。试用者不必是家长</td><td>否</td></tr>
+      <tr><td>没有判断证据；或用过 AI 但判断证据不是真拒绝</td><td>暂缓。判定当天或 7 天内补写</td><td>否</td></tr>
+      <tr><td>展示时作者先讲解</td><td>暂缓。另约补一次：作者先不讲解，观众自己打开，由老师验收</td><td>否</td></tr>
+      <tr><td>分享一直没有，也没有补讲</td><td>暂缓。7 天内补讲</td><td>否</td></tr>
+      <tr><td>展示前仍有作品未判定；第 7 天缺席尚未补展示和小测；作品仍未过关；复测后仍是 0；仍有安全记 0 事项</td><td>暂缓。7 天内补做、复测或改掉安全记 0 事项后重判</td><td>否</td></tr>
+      <tr><td>小测未完成且不是因为第 7 天缺席</td><td>暂缓。7 天内补测</td><td>否</td></tr>
+    </tbody>
+  </table>
+  <h3>孩子的作业带回什么</h3>
+  <p>作业由孩子完成。试用者可以是家人，也可以是其他人。家人不试用，不算没交作业。家人不方便，改请其他人。其他人也请不到，写下请过谁、谁没空，再写缺原话待补。没去请人，不能直接写缺原话待补。</p>
+  <table class="tight">
+    <thead><tr><th>课后</th><th>孩子请 1 个人做什么</th><th>带回什么</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 次后</td><td>自己打开网页</td><td>对方第一句话 + 改了哪一处</td></tr>
+      <tr><td>第 2 次后</td><td>自己玩完一局</td><td>对方原话或动作 + 改了哪一处</td></tr>
+      <tr><td>第 3 次后</td><td>有成片就静音看；只有分镜就看三格</td><td>对方说出的变化 + 成片有没有 + 改了哪一处。只有分镜、成片待补：这一晚不计入 4 次</td></tr>
+      <tr><td>第 4 次后</td><td>只做应用：按说明做那件小事。视频还没成片，只记成片有没有</td><td>做成了或卡在哪一步 + 改了哪一处 + 成片有没有。卡住、没做成：记 0，未过关，不计入 4 次</td></tr>
+      <tr><td>第 5 次后</td><td>已有成片也要请 1 个人先静音看，再找三件。若还没有成片，先补成片，补上后再请这 1 个人试</td><td>对方说出的变化 + 三件是否都找到 + 视频能否播放 + 改了哪一处；成片没补完写成片待补；成片已补上但没试用，才写缺原话待补</td></tr>
+      <tr><td>第 6 次后</td><td>再试用作品集</td><td>是否找到三件 + 视频能否播放 + 最想改的一条 + 改了哪一处。不能证明过关线，不计入 4 次</td></tr>
+      <tr><td>第 7 次后</td><td>家人自愿看作品集</td><td>准备采纳哪一条；家人拒绝则记“家人未看”。这次不卡结业</td></tr>
+    </tbody>
+  </table>
+  <div class="note">后面四页是一名学生的记录表，按人数复印。老师填写，家长可以查阅。补交或重做后可以改分，改分时写下日期。</div>
+  <div class="s-foot"><span>结业看过关 · 2 分另记</span><strong>11</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>教师记录表 · 每生第 1 页</span><span>05 验收标准与样例</span></div>
+  <h2>网页与游戏</h2>
+  <p>姓名 <span class="line"></span>　日期 <span class="line"></span>　老师 <span class="line"></span>　改分日期 <span class="line"></span></p>
+  <div class="block">
+    <h3>个人网页</h3>
+    <table class="rec">
+      <tbody>
+        <tr class="h"><td style="width:28%">分数 0/1/2</td><td></td><td style="width:22%">过关 是/否/未判定</td><td></td></tr>
+        <tr class="h"><td>试用者独立完成：是 / 否 / 提醒后</td><td></td><td>待独立复测</td><td></td></tr>
+        <tr class="h"><td>安全：合格 / 不合格<br>不合格只指第 04 页 7 条</td><td></td><td>家长同意记录</td><td></td></tr>
+        <tr class="xh"><td>试用者原话</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>3 个决定</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>判断证据 / 第一版在哪 / 只改一处</td><td colspan="3"></td></tr>
+        <tr class="h"><td>分享：讲清 / 未讲清 / 缺席</td><td></td><td>缺原话待补</td><td></td></tr>
+        <tr class="h"><td>开工三句 / 第一版位置</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <h3>一局小游戏</h3>
+    <table class="rec">
+      <tbody>
+        <tr class="h"><td style="width:28%">分数 0/1/2</td><td></td><td style="width:22%">过关 是/否/未判定</td><td></td></tr>
+        <tr class="h"><td>试用者独立完成：是 / 否 / 提醒后</td><td></td><td>待独立复测</td><td></td></tr>
+        <tr class="h"><td>安全：合格 / 不合格<br>不合格只指第 04 页 7 条</td><td></td><td>家长同意记录</td><td></td></tr>
+        <tr class="xh"><td>试用者原话</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>3 个决定</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>判断证据 / 第一版在哪 / 只改一处</td><td colspan="3"></td></tr>
+        <tr class="h"><td>分享：讲清 / 未讲清 / 缺席</td><td></td><td>缺原话待补</td><td></td></tr>
+        <tr class="h"><td>开工三句 / 第一版位置</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="s-foot"><span>教师填写 · 家长可查阅 · 每生共 4 页</span><strong>12</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>教师记录表 · 每生第 2 页</span><span>05 验收标准与样例</span></div>
+  <h2>视频与应用</h2>
+  <p>姓名 <span class="line"></span>　改分日期 <span class="line"></span></p>
+  <div class="block">
+    <h3>短视频</h3>
+    <table class="rec">
+      <tbody>
+        <tr class="h"><td style="width:28%">分数 0/1/2</td><td></td><td style="width:22%">过关 是/否/未判定</td><td></td></tr>
+        <tr class="h"><td>试用者独立完成：是 / 否 / 提醒后</td><td></td><td>成片待补</td><td></td></tr>
+        <tr class="h"><td>安全：合格 / 不合格<br>不合格只指第 04 页 7 条</td><td></td><td>家长同意记录</td><td></td></tr>
+        <tr class="xh"><td>试用者原话</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>3 个决定</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>判断证据 / 第一版在哪 / 只改一处</td><td colspan="3"></td></tr>
+        <tr class="h"><td>第 4 次课分享：讲清 / 未讲清 / 缺席</td><td></td><td>成片补看</td><td></td></tr>
+        <tr class="h"><td>开工三句 / 第一版位置</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <h3>小应用</h3>
+    <table class="rec">
+      <tbody>
+        <tr class="h"><td style="width:28%">分数 0/1/2</td><td></td><td style="width:22%">过关 是/否/未判定</td><td></td></tr>
+        <tr class="h"><td>试用者独立完成：是 / 否 / 提醒后</td><td></td><td>待独立复测</td><td></td></tr>
+        <tr class="h"><td>安全：合格 / 不合格<br>不合格只指第 04 页 7 条</td><td></td><td>家长同意记录</td><td></td></tr>
+        <tr class="xh"><td>试用者原话</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>3 个决定</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>判断证据 / 第一版在哪 / 只改一处</td><td colspan="3"></td></tr>
+        <tr class="h"><td>分享：讲清 / 未讲清 / 缺席</td><td></td><td>缺原话待补</td><td></td></tr>
+        <tr class="h"><td>开工三句 / 第一版位置</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="s-foot"><span>教师填写 · 家长可查阅 · 每生共 4 页</span><strong>13</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>教师记录表 · 每生第 3 页</span><span>05 验收标准与样例</span></div>
+  <h2>作品集、作业与第 7 天</h2>
+  <p>姓名 <span class="line"></span>　改分日期 <span class="line"></span></p>
+  <div class="block">
+    <h3>作品集网页</h3>
+    <table class="rec">
+      <tbody>
+        <tr class="h"><td style="width:28%">分数 0/1/2</td><td></td><td style="width:22%">过关 是/否/未判定</td><td></td></tr>
+        <tr class="h"><td>试用者独立完成：是 / 否 / 提醒后</td><td></td><td>视频待补</td><td></td></tr>
+        <tr class="h"><td>三件是否找到 / 视频能否播放</td><td></td><td>安全：合格 / 不合格<br>不合格只指第 04 页 7 条</td><td></td></tr>
+        <tr class="xh"><td>试用者原话</td><td colspan="3"></td></tr>
+        <tr class="xh"><td>3 个决定</td><td colspan="3"></td></tr>
+        <tr class="h"><td>第 6 次课分享：讲清 / 未讲清 / 缺席</td><td></td><td>第 7 次课分享：讲清 / 未讲清 / 缺席</td><td></td></tr>
+        <tr class="h"><td>缺原话待补</td><td></td><td>家长同意记录</td><td></td></tr>
+        <tr class="xh"><td>判断证据 / 第一版 / 只改一处</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">作业原话必须能证明当晚那一件的唯一过关线已被独立用完。卡住、没做成、空泛的话、成片待补、只写最想改的一条，不计入结业 4 次。卡住、没做成记 0，未过关。只写“挺好玩”且看不出过关线是否用完：分数空白，过关写未判定，不记 0。课堂互试不自动算作这 4 次。</p>
+  <table class="rec hw">
+    <thead><tr><th>课后</th><th>试用者</th><th>原话或动作</th><th>改了哪一处</th><th>待补</th></tr></thead>
+    <tbody>
+      <tr class="h"><td>第 1 次后</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="h"><td>第 2 次后</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="h"><td>第 3 次后</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="h"><td>第 4 次后</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="h"><td>第 5 次后</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="h"><td>第 6 次后</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table class="rec">
+    <thead><tr><th>第 7 天</th><th>记录</th></tr></thead>
+    <tbody>
+      <tr class="h"><td>展示时作者是否先不讲解</td><td></td></tr>
+      <tr class="xh"><td>小测先写下的三句：给谁用、先写什么、怎样算看懂</td><td></td></tr>
+      <tr class="h"><td>别人是否看出值日顺序 / 小测完成或未完成</td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="s-foot"><span>教师填写 · 家长可查阅 · 每生共 4 页</span><strong>14</strong></div>
+</section>
+
+<section class="sheet">
+  <div class="s-head"><span>教师记录表 · 每生第 4 页</span><span>05 验收标准与样例</span></div>
+  <h2>能力与结业</h2>
+  <p>姓名 <span class="line"></span>　改分日期 <span class="line"></span></p>
+  <table class="rec">
+    <thead><tr><th>能力</th><th>0/1/2</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr class="xh"><td>说清楚</td><td></td><td></td></tr>
+      <tr class="xh"><td>会拆解</td><td></td><td></td></tr>
+      <tr class="xh"><td>能判断</td><td></td><td></td></tr>
+      <tr class="xh"><td>敢迭代</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table class="rec">
+    <thead><tr><th>结业 6 样</th><th>是/否</th><th>缺什么</th></tr></thead>
+    <tbody>
+      <tr class="h"><td>1. 四件作品过关，视频能播放</td><td></td><td></td></tr>
+      <tr class="h"><td>2. 作品集过关：能打开，找到三件，视频能播放</td><td></td><td></td></tr>
+      <tr class="h"><td>3. 至少 4 次有效原话：须证明唯一过关线已被独立用完；卡住、没做成、待补、成片待补、空泛的话不计入；课堂互试不自动计入；判定后 7 天内补试用同一标准</td><td></td><td></td></tr>
+      <tr class="h"><td>4. 至少 1 条判断证据；用过 AI 必须是真拒绝；不是真拒绝按没有判断证据</td><td></td><td></td></tr>
+      <tr class="h"><td>5. 第 7 天作者先不讲解</td><td></td><td></td></tr>
+      <tr class="h"><td>6. 换题小测完成：别人能看出值日顺序</td><td></td><td></td></tr>
+      <tr class="h"><td>分享或补讲是否齐全</td><td></td><td></td></tr>
+      <tr class="h"><td>结业：是 / 否 / 暂缓</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="s-foot"><span>1 分一定表示已经过关 · 缺原话待补不是分数</span><strong>15</strong></div>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "project": "7天成果课 · 小学六年级及以上",
+  "snapshot_date": "2026-12-26",
+  "phase": "paused_handoff",
+  "current_work": "06 路演页",
+  "gate": "every file must pass parent + student + teacher adversarial reviews unanimously before advancing",
+  "files": {
+    "05_验收标准与样例": {
+      "status": "passed",
+      "rounds": 12,
+      "pages_pdf": 15,
+      "role": "pass / score / graduation source of truth"
+    },
+    "04_家长与开课说明": {
+      "status": "passed",
+      "rounds": 2,
+      "pages_pdf": 4,
+      "known_drift": "挺好玩 usually written as 未判定; does not state class-pass retention. Scoring still follows 05."
+    },
+    "03_学员成果手册": {
+      "status": "passed",
+      "rounds": 4,
+      "pages_pdf": 10,
+      "known_drift": "挺好玩 usually written as 未判定; does not state class-pass retention. Scoring still follows 05."
+    },
+    "02_教师手册": {
+      "status": "passed",
+      "rounds": 3,
+      "pages_pdf": 10,
+      "role": "classroom order and timing source of truth"
+    },
+    "01_主课件": {
+      "status": "passed",
+      "rounds": 5,
+      "slides": 34,
+      "pdf": false,
+      "known_nits": [
+        "slide 04 footer still says 卡住记 0 · 挺好玩记未判定",
+        "slides 10/18/22 pass-retention mainly mention 挺好玩, not homework failure; slides 04/14/27/29 already cover failure"
+      ]
+    },
+    "06_路演页": {
+      "status": "in_review",
+      "pages_pdf": 3,
+      "round_1": {
+        "parent": "fail",
+        "student": "pass",
+        "teacher": "fail"
+      },
+      "round_2": {
+        "parent": "pass",
+        "student": "incomplete",
+        "teacher": "incomplete",
+        "note": "Reviewers stopped before a complete unanimous verdict. Do not treat 06 as passed."
+      }
+    }
+  },
+  "next_when_resumed": [
+    "Finish 06 Round 2 parent/student/teacher adversarial review against 01/02/04/05",
+    "Fix only blocking issues, then re-review until unanimous pass",
+    "Do not start Phase 2 or songs unless the user asks",
+    "Optional later: sync 03/04 pass-retention wording with 01/05; fix 01 slide 04 footer"
+  ],
+  "do_not": [
+    "Treat 06 as finished",
+    "Invent a second scoring system",
+    "Assign nightly homework, testing, scoring, or reply slips to parents",
+    "Include unrelated 且曼公开课 materials"
+  ]
+}
