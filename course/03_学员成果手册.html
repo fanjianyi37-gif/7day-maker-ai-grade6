@@ -60,6 +60,34 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
 .box h3{margin:0 0 3px}
 .small{font-size:11.4px}
 .tight th,.tight td{padding:3px 4px;font-size:10.8px;line-height:1.28}
+.box p{margin:4px 0 2px}
+.box .line{margin:0 0 5px;min-height:27px}
+.box h3{font-size:14.5px}
+.box .small{font-size:12.2px;line-height:1.44}
+.box .rule{padding:5px 7px;background:#f7f4ec;font-size:12px;margin:6px 0 2px;line-height:1.4;border-left:3px solid #907400}
+.review{background:#f7f4ec;border:1px dashed #545454;padding:6px 9px;margin-bottom:6px;border-radius:6px}
+.review p{margin:2px 0;line-height:1.68}
+.sheet:nth-of-type(5) .box p,.sheet:nth-of-type(7) .box p{line-height:1.34;margin:3px 0 1px}
+.sheet:nth-of-type(5) .box .line,.sheet:nth-of-type(7) .box .line{min-height:26px;margin-bottom:3px}
+.sheet:nth-of-type(5) .review,.sheet:nth-of-type(7) .review{padding:4px 8px;margin-bottom:4px}
+.sheet:nth-of-type(5)>p,.sheet:nth-of-type(7)>p{margin:5px 0 8px}
+.sheet:nth-of-type(9) td{height:32px}
+.sheet:nth-of-type(9) .line{min-height:34px}
+.sheet:nth-of-type(9) .card .line{min-height:40px}
+.sheet:nth-of-type(1) li,.sheet:nth-of-type(1) .note{font-size:13.5px;line-height:1.55}
+.sheet:nth-of-type(2) .tight td,.sheet:nth-of-type(2) .tight th{font-size:12.4px;line-height:1.5;padding:5px}
+.sheet:nth-of-type(2) .small,.sheet:nth-of-type(2) .note{font-size:12.6px;line-height:1.5}
+@media screen and (max-width:580px){
+ .pages{padding:8px 4px 32px}
+ .sheet{padding:14px}
+ .sheet:nth-of-type(2) table,.sheet:nth-of-type(2) tbody,.sheet:nth-of-type(2) tr,.sheet:nth-of-type(2) td{display:block;width:100%}
+ .sheet:nth-of-type(2) thead{display:none}
+ .sheet:nth-of-type(2) td:first-child{background:#16171a;color:#f0c400;font-weight:700}
+ .sheet:nth-of-type(2) br{display:none}
+ .sheet:nth-of-type(2) td:last-child:before{content:"带回　";font-weight:700}
+ .sheet:nth-of-type(9) table{table-layout:fixed;overflow-wrap:anywhere}
+ .sheet p,.sheet h3,.sheet .note{overflow-wrap:anywhere}
+}
 @media print{
   @page{size:A4 portrait;margin:8mm}
   html,body{background:#fff}
@@ -87,16 +115,16 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
   <div class="s-head"><span>7 天成果课 · 六年级及以上</span><span>03 学员成果手册</span></div>
   <div class="kicker">学生自己用</div>
   <h1>学员成果手册</h1>
-  <p class="lead">这本手册由你填写。作业是你自己的，由你完成。每次作业全部做完不超过 30 分钟。做成什么样算过关，以《05 验收标准与样例》为准。完成与否看老师填写的记录表：分数是 1 或 2，并且“过关”写“是”。本轮不做歌曲。</p>
+  <p class="lead">你填自己的部分，课堂试用和分享栏由同学或老师记录。作业是你自己的，由你完成。每次作业合计不超过 30 分钟，不开新账号、不装软件。做成什么样算过关，以《05 验收标准与样例》为准。完成与否看老师填写的记录表：分数是 1 或 2，并且“过关”写“是”。本轮不做歌曲。</p>
   <p>姓名或化名：____________________　未经家长同意，不写真实全名。作品里不写学校、班级、住址、电话。</p>
 
   <h3>先记住这几条判定</h3>
   <ul>
-    <li>空白、今晚还没人试、没有可用试用记录：分数空白，过关写未判定，不记 0。空白不等于失败。</li>
-    <li>卡住、没做成、玩不完、看不懂、找不到三件、视频不能播、只有分镜：记 0，未过关。</li>
-    <li>只写“挺好玩”且看不出过关线是否用完：分数空白，过关写未判定，不记 0，也不能当作过关。</li>
-    <li>缺原话待补仍可过关，但这一次不计入结业 4 次。没去请人，不能直接写缺原话待补，也不能自己填写对方原话或圈“能 / 是”。</li>
-    <li>提醒后完成不算过关，记 0，并标待独立复测。</li>
+    <li>没有结论时，没人试或只写“挺好玩”看不出做成没有，先空着，记未判定。</li>
+    <li>正在判定时，卡住、没做成、玩不完、看不懂、找不齐三件、视频不能播或只有分镜，记 0，未过关。</li>
+    <li>课上已确认别人独立用完并过关，当晚失败、没人试或只说“挺好玩”都保留过关。这晚不计入 4 次。正式展示另看第 10 页。</li>
+    <li>没人实际试，原话和试用结果留空。没去请人，也不能写“缺原话待补”。作品有没有成片照实填。</li>
+    <li>判定时，靠作者提醒才完成，记 0，换没看过作品的人独立复测。后来独立达标能改判，之前那晚的失败或空话仍不计数。已经记 0 的作品，在独立复测过关前不会因空话改成未判定。</li>
   </ul>
 
   <h3>安全记 0 事项只有这 7 条</h3>
@@ -109,30 +137,30 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
     <li>来源不清的网络音乐或图片，家长同意也不能用。</li>
     <li>未经同意对外展示可识别的家庭内部。门牌、证件、快递单、屏幕上的私人信息，本轮一律不拍。</li>
   </ol>
-  <p>出现任一条，这件作品记 0，未过关。经家长同意的真实全名、家人照片、露脸或露校服、公开链接、家庭内部展示，可以留在作品里。</p>
+  <p>出现任一条，这件作品记 0，未过关。经家长同意的真实全名、家人照片、露脸或露校服、公开链接、家庭内部展示，可以留在作品里。没答复按不同意处理。用需注册的账号、上传孩子或家人照片、拍摄可识别的家庭内部须事先问家长。未同意先停做，没有触及七条不改分。</p>
 
-  <div class="note">第 1–6 晚都要请 1 个人试。可以请家人，也可以请其他人。家人不方便，改请其他人。家长可以拒绝试用；家长不当试用者，不算你没完成作业。其他人也请不到，写下请过谁、谁没空，再写缺原话待补。试用时作者不能提醒。家长可以辅导、可以提问，但不能妨碍你的想法，也不能替你想，也不能替你改。家长不用填写这本手册，也不用打分。</div>
+  <div class="note">第 1–6 晚都要请 1 个人试。请别人试，不能自己当试用者。家人不方便，改请其他人。家长可以拒绝试用；家长不当试用者，不算你没完成作业。其他人也请不到，写下请过谁、谁没空，再写缺原话待补。试用时作者不能提醒。家长可以辅导、可以提问，但不能妨碍你的想法，也不能替你想，也不能替你改或要求你按家长的想法重做。家长不用填写这本手册，也不用打分。</div>
   <div class="s-foot"><span>先看判定线和安全 7 条，再填写</span><strong>01</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>每晚 30 分钟作业</span><span>03 学员成果手册</span></div>
   <h2>今晚做什么，带回什么</h2>
-  <p>下一次课开头先互试上一件作品，再分享。第 7 天不再另做互试。分享只讲三句：里面有什么；为什么这么做；想听哪一条意见。没留下试用者、也没写请过谁，原话栏和圈选都空着。没去请人，不能直接写缺原话待补。</p>
+  <p>第 2–6 次先交作业，再互试 15 分钟，最后分享。合格的作业原话经老师核过可代替这次互试，仍要分享。说三句，里面有什么、为什么这么做、想听哪条意见。第 7 次先交作业再分享，不另做全班互试。<br><b>第 1–6 晚都请别人试。</b>家长可以拒绝，再请别人。都没空就写请过谁、谁没空，再写缺原话待补。没人试不写反应、不圈结果。没去请不能写缺原话待补。</p>
   <p class="small">今晚填写前先看这 7 条安全记 0 事项：1. 未经同意的可定位信息，包括未经同意的真实全名；学校、班级、住址、电话、能让人找到你的地点本轮一律不写。2. 同学照片或同学合影，本轮一律不放。3. 未经家长同意的家人照片。4. 未经同意的孩子露脸或露校服。5. 未经同意的公开链接或发到公开平台。6. 来源不清的网络音乐或图片，家长同意也不能用。7. 未经同意对外展示可识别的家庭内部；门牌、证件、快递单、屏幕上的私人信息本轮一律不拍。出现任一条，这件作品记 0，未过关。</p>
   <table class="tight">
-    <thead><tr><th>晚上</th><th>今晚 30 分钟做什么</th><th>带回什么</th></tr></thead>
+    <thead><tr><th style="width:12%">晚上</th><th>今晚 30 分钟做什么</th><th>带回什么</th></tr></thead>
     <tbody>
       <tr><td>第 1 晚<br>网页</td><td>留下第一版。请 1 个人自己打开。记下他的第一句话。只改一处。</td><td>对方第一句话 + 改了哪一处</td></tr>
       <tr><td>第 2 晚<br>游戏</td><td>留下第一版。请 1 个人自己玩完一局。记下他怎样知道结束。只改一处。</td><td>对方原话或动作 + 改了哪一处</td></tr>
       <tr><td>第 3 晚<br>视频</td><td>留下第一版分镜。有成片就请 1 个人静音看，并只改一处。只有分镜：请人看三格，视频记 0，未过关，写成片待补。这一晚不计入结业 4 次。</td><td>对方说出的变化 + 成片有没有 + 改了哪一处</td></tr>
-      <tr><td>第 4 晚<br>应用</td><td>只做应用，全部不超过 30 分钟。留下第一版。请 1 个人按说明做那件小事。卡住或没做成，记 0，未过关。只改一处。视频还没有成片，只写成片待补，今晚不另加补拍。</td><td>做成了、没做成、卡住，或只写挺好玩 + 改了哪一处 + 成片有没有</td></tr>
-      <tr><td>第 5 晚<br>作品集</td><td>全部不超过 30 分钟。已有成片，也要请 1 个人先静音看视频，再找三件。若还没有成片，先补成片，补上后再请这 1 个人试。30 分钟只够补成片，作品集试用写缺原话待补。没去请人，不能写缺原话待补。看懂之前，视频仍未过关。</td><td>试用者或请过谁 + 对方说出的变化 + 三件是否都找到 + 视频能否播放 + 改了哪一处；成片没补完写成片待补；成片已补上但没试用，且已请过人、写下请过谁和谁没空，才写缺原话待补。没去请人，不能写缺原话待补</td></tr>
+      <tr><td>第 4 晚<br>应用</td><td>只做应用，全部不超过 30 分钟。留下第一版。请 1 个人按说明做那件小事。只改一处。视频还没有成片，只写成片待补，今晚不另加补拍。</td><td>对方原话或动作、做成或卡在哪里 + 改了哪一处 + 成片有没有</td></tr>
+      <tr><td>第 5 晚<br>作品集</td><td>缺片先补。已有或补好成片，请一人先静音看变化，再找三件、试播。只改一处。第 6 次课前须有能播放的成片。</td><td>试用者或请过谁 + 对方说出的变化 + 三件是否都找到 + 视频能否播放 + 改了哪一处。片没补完写成片待补。已请但无人能试，按上面步骤记缺原话待补</td></tr>
       <tr><td>第 6 晚<br>作品集再试</td><td>请 1 个人再试用作品集。先记下他能否自己找到三件、视频能否播放，再记下他最想改的一条。只改一处。没去请人，不能自己圈“找到了、能播”。</td><td>试用者 + 是否找到三件 + 视频能否播放 + 最想改的一条 + 改了哪一处</td></tr>
       <tr><td>第 7 晚<br>家人自愿看</td><td>家人愿意，就把作品集给他看。家人可以拒绝。这次不卡结业。</td><td>准备采纳哪一条；家人拒绝就写“家人未看”</td></tr>
     </tbody>
   </table>
-  <div class="note">有效原话必须能证明当晚那一件的过关线已被独立用完。卡住、没做成、只写“挺好玩”、待补、成片待补、空泛的话，不计入结业 4 次。第 6 晚只写“最想改的一条”、没有写清找到三件和视频能播，不计入 4 次。课堂互试可以判定过关，但不自动算作那一晚作业的有效原话。</div>
+  <div class="note">前六晚至少 4 次有效原话或真实动作，要能证明当晚作品被独立用完。失败、空话、待补和只写修改建议都不计。课上已过关，这晚的失败或空话不改变过关结果。课堂互试不自动计入。补记第 3 晚需另有静音看懂成片变化的原话。</div>
   <div class="s-foot"><span>每晚先看这一页，再填作品页</span><strong>02</strong></div>
 </section>
 
@@ -142,34 +170,37 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
   <p>过关线：能打开；别人自己打开后能说出这是谁、能看到什么；至少有 3 块自己决定的内容，并要能说出这 3 块是自己决定的；安全记 0 事项一条都没有。网页不卡秒表。说不出 3 块是自己决定的，未过关。</p>
   <div class="box"><h3>1. 我先想的</h3><p class="small">这页给谁看：</p><div class="line"></div><p class="small">别人打开后应该知道：</p><div class="line"></div></div>
   <div class="box"><h3>2. 我做的 · 第一版 3 块</h3><p class="small">第 1 块，我自己决定写：</p><div class="line"></div><p class="small">第 2 块，我自己决定写：</p><div class="line"></div><p class="small">第 3 块，我自己决定写：</p><div class="line"></div></div>
-  <div class="box"><h3>3. 别人试的 · 第 1 晚</h3><p class="small">试用者是谁：____________________　请不到就写请过谁、谁没空：____________________</p><p class="small">没留下试用者、也没写请过谁：下面空着，不能自己填写。</p><p class="small">对方自己打开后的第一句话：</p><div class="line"></div><p class="small">对方能否说出这是谁、能看到什么：能 / 不能。只写“挺好玩”：未判定，不能当作过关。</p></div>
+  <div class="box"><h3>3. 别人试的 · 第 1 晚</h3><p class="small">试用者（可用化名）________________　没请到人，写请过谁、谁没空 ________________________</p><p class="small">没人实际试，下面的反应和试用结果留空。请过但都没空才写“缺原话待补” ____________。没去请不能写。</p><p class="small">对方自己打开后的第一句话</p><div class="line"></div><p class="small">能说出这是谁、能看到什么吗？　能 / 不能。看不出结果，先不圈。</p><p class="rule">正在判定时，问了我才能看懂记 0。尚无结论，没人试或只写“挺好玩”看不出成败，先记未判定。课上已过关，当晚失败、没试或空泛评价都保留过关，这晚不计入 4 次。</p></div>
   <div class="box"><h3>4. 我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>5. 我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">试用同学 __________　课堂试用原话或动作 ___________________________________________________________</p><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
   <div class="s-foot"><span>网页 · 别人自己打开，作者先不讲解</span><strong>03</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>成果 2 · 一局小游戏</span><span>03 学员成果手册</span></div>
   <h2>一局小游戏</h2>
-  <p>过关线：别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有。玩不完一局：记 0，未过关。只做一局，不做很多关。</p>
+  <p>过关线：别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有。只做一局，不做很多关。</p>
   <div class="box"><h3>1. 我先想的</h3><p class="small">这一局要完成什么：</p><div class="line"></div><p class="small">怎样算完成：</p><div class="line"></div></div>
   <div class="box"><h3>2. 我做的 · 第一版</h3><p class="small">开始时看到什么：</p><div class="line"></div><p class="small">玩的人要做什么：</p><div class="line"></div></div>
-  <div class="box"><h3>3. 别人试的 · 第 2 晚</h3><p class="small">试用者是谁：____________________　请不到就写请过谁、谁没空：____________________</p><p class="small">没留下试用者、也没写请过谁：下面空着，不能自己填写。</p><p class="small">对方原话或动作：</p><div class="line"></div><p class="small">对方怎样知道结束：</p><div class="line"></div><p class="small">有没有玩完一局：玩完 / 没玩完。没玩完、卡住：记 0，未过关。只写“挺好玩”：未判定。</p></div>
+  <div class="box"><h3>3. 别人试的 · 第 2 晚</h3><p class="small">试用者（可用化名）________________　没请到人，写请过谁、谁没空 ________________________</p><p class="small">没人实际试，下面的反应和试用结果留空。请过但都没空才写“缺原话待补” ____________。没去请不能写。</p><p class="small">对方原话或动作</p><div class="line"></div><p class="small">对方怎样知道结束？</p><div class="line"></div><p class="small">有没有自己玩完一局？　玩完 / 没玩完。看不出结果，先不圈。</p><p class="rule">正在判定时，卡住、玩不完或不知道怎样算完成记 0。尚无结论，没人试或只写“挺好玩”看不出成败，先记未判定。课上已过关，当晚失败、没试或空泛评价都保留过关，这晚不计入 4 次。</p></div>
   <div class="box"><h3>4. 我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>5. 我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">试用同学 __________　课堂试用原话或动作 ___________________________________________________________</p><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
   <div class="s-foot"><span>游戏 · 别人自己玩完一局</span><strong>04</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>成果 3 · 8–15 秒视频</span><span>03 学员成果手册</span></div>
   <h2>8–15 秒视频</h2>
-  <p>过关线：成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；安全记 0 事项一条都没有。只有分镜：记 0，未过关。静音看不懂：记 0，未过关。第 3 晚只有分镜，写成片待补，这一晚不计入结业 4 次。</p>
+  <p>过关线：成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；安全记 0 事项一条都没有。只有分镜：记 0，未过关。第 3 晚只有分镜，写成片待补，这一晚不计入结业 4 次。</p>
   <div class="box"><h3>1. 我先想的</h3><p class="small">这段视频要让人看出什么变化：</p><div class="line"></div></div>
-  <div class="box"><h3>2. 我做的 · 三格分镜</h3><p class="small">第 1 格：</p><div class="line"></div><p class="small">第 2 格：</p><div class="line"></div><p class="small">第 3 格：</p><div class="line"></div><p class="small">成片有没有：有 / 没有。没有就写成片待补。</p></div>
-  <div class="box"><h3>3. 别人试的 · 第 3 晚</h3><p class="small">试用者是谁：____________________　请不到就写请过谁、谁没空：____________________</p><p class="small">没留下试用者、也没写请过谁：下面空着，不能自己填写。</p><p class="small">有成片：请人静音看。只有分镜：请人看三格。</p><p class="small">对方说出的变化：</p><div class="line"></div><p class="small">对方能否静音看懂：能 / 不能。看不懂：记 0，未过关。只写“挺好玩”：未判定。</p></div>
+  <div class="box"><h3>2. 我做的 · 三格分镜</h3><p class="small">第 1 格：</p><div class="line"></div><p class="small">第 2 格：</p><div class="line"></div><p class="small">第 3 格：</p><div class="line"></div><p class="small">成片有没有：有 / 没有。没有就写成片待补 __________。成片时长 ______ 秒。</p></div>
+  <div class="box"><h3>3. 别人试的 · 第 3 晚</h3><p class="small">有成片请人静音看。只有分镜请人看三格，视频仍记 0。</p><p class="small">试用者（可用化名）________________　没请到人，写请过谁、谁没空 ________________________</p><p class="small">没人实际试，下面的反应和试用结果留空。请过但都没空才写“缺原话待补” ____________。没去请不能写。</p><p class="small">对方说出的变化（看分镜或看成片，请注明）</p><div class="line"></div><p class="small">只在对方实际静音看了成片、结果明确时圈选　看懂 / 看不懂。</p><p class="rule">正在判定时，成片静音看不懂记 0。尚无结论，没人试或只写“挺好玩”看不出成败，先记未判定。课上已过关，当晚失败、没试或空泛评价都保留过关，这晚不计入 4 次。</p></div>
   <div class="box"><h3>4. 我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>5. 我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
-  <div class="note">成片补上后，必须另有一次视频过关原话。不能把第 5 晚作品集原话挪来充当。第 6 次课前必须有能播放的成片。</div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">试用同学 __________　课堂试用原话或动作 ___________________________________________________________</p><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
+  <div class="note">第 6 次课前须有可播放的成片。补记第 3 晚要另有静音看懂成片变化的原话，不能挪用第 5 晚作品集反馈。<br>补试用者 ____________　日期 ____________　对方原话 _______________________________________________</div>
   <div class="s-foot"><span>视频 · 静音也能看懂画面里的变化</span><strong>05</strong></div>
 </section>
 
@@ -179,72 +210,77 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
   <p>过关线：写清给谁用，并有一句说明；这是办事页，不是猜题游戏；别人能按说明完成一件小事；安全记 0 事项一条都没有。第 4 晚只做应用，全部不超过 30 分钟。视频还没有成片，只写成片待补，今晚不另加补拍。</p>
   <div class="box"><h3>1. 我先想的</h3><p class="small">给谁用：</p><div class="line"></div><p class="small">一句说明：</p><div class="line"></div><p class="small">别人要完成的一件小事：</p><div class="line"></div></div>
   <div class="box"><h3>2. 我做的 · 第一版</h3><p class="small">打开后先看到：</p><div class="line"></div></div>
-  <div class="box"><h3>3. 别人试的 · 第 4 晚</h3><p class="small">试用者是谁：____________________　请不到就写请过谁、谁没空：____________________</p><p class="small">没留下试用者、也没写请过谁：下面空着，不能自己填写。今晚还没人试：过关写未判定。</p><p class="small">请圈一种：做成了　/　没做成或卡住　/　只写了“挺好玩”，看不出做成没有　/　今晚还没人试</p><p class="small">做成了，或卡在哪一步，或对方原话：</p><div class="line"></div><p class="small">没做成或卡住：记 0，未过关，不计入 4 次。只写“挺好玩”且看不出做成没有：未判定，不记 0。空白或今晚还没人试：未判定，不等于失败。成片有没有：有 / 没有 / 成片待补</p></div>
+  <div class="box"><h3>3. 别人试的 · 第 4 晚</h3><p class="small">先单独记视频现状　有成片 / 成片待补。今晚只做应用，不另加补拍。</p><p class="small">试用者（可用化名）________________　没请到人，写请过谁、谁没空 ________________________</p><p class="small">没人实际试，下面的反应和试用结果留空。请过但都没空才写“缺原话待补” ____________。没去请不能写。</p><p class="small">实际试用后再圈　自己做成了 / 没做成或卡住 / 只说“挺好玩”，看不出结果</p><p class="small">对方怎么做的、卡在哪里，或说了哪句话？</p><div class="line"></div><p class="rule">正在判定时，卡住或没做成记 0。尚无结论，没人试或只写“挺好玩”看不出成败，先记未判定。课上已过关，当晚失败、没试或空泛评价都保留过关，这晚不计入 4 次。</p></div>
   <div class="box"><h3>4. 我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>5. 我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">试用同学 __________　课堂试用原话或动作 ___________________________________________________________</p><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
   <div class="s-foot"><span>应用 · 别人能按说明完成一件小事</span><strong>06</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>成果 5 · 作品集 · 第 5 晚</span><span>03 学员成果手册</span></div>
   <h2>作品集网页 · 第 5 晚</h2>
-  <p>过关线：网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有。找不到三件、视频不能播：记 0，未过关。看懂之前，视频仍未过关。第 5 晚全部不超过 30 分钟。</p>
+  <p>过关线：网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有。入口名好不好猜只影响 2 分。第 5 晚全部不超过 30 分钟。</p>
   <div class="box"><h3>1. 我先想的</h3><p class="small">别人打开作品集后，应该先看到：</p><div class="line"></div></div>
   <div class="box"><h3>2. 我做的 · 第一版入口</h3><p class="small">游戏入口怎么找：</p><div class="line"></div><p class="small">视频入口怎么找：</p><div class="line"></div><p class="small">应用入口怎么找：</p><div class="line"></div></div>
-  <div class="box"><h3>3. 别人试的 · 第 5 晚</h3><p class="small">已有成片，也要请 1 个人先静音看视频，再找三件。若还没有成片，先补成片，补上后再请这 1 个人试。30 分钟只够补成片，作品集试用写缺原话待补。成片没补完写成片待补；成片已补上但没试用，才写缺原话待补。没去请人，不能写缺原话待补，也不能自己圈是 / 能。</p><p class="small">试用者是谁：____________________　请不到就写请过谁、谁没空：____________________</p><p class="small">没留下试用者、也没写请过谁：下面空着，不能自己圈。</p><p class="small">对方说出的变化：</p><div class="line"></div><p class="small">三件是否都找到：是 / 否　视频能否播放：能 / 不能　对方能否静音看懂：能 / 不能。只写“挺好玩”：未判定。</p><p class="small">成片没补完：写成片待补。缺原话待补：____________________</p></div>
+  <div class="box"><h3>3. 别人试的 · 第 5 晚</h3><p class="small">第 6 次课前要有可播放的成片。缺片先补。片没补完写“成片待补” __________，视频和作品集都未过关。已有成片，请一人先静音看变化，再从作品集首页找三件、试播。只够补片也要请过人、真的没人能试，才记缺原话待补。</p><p class="small">试用者（可用化名）________________　没请到人，写请过谁、谁没空 ________________________</p><p class="small">没人实际试，下面的反应和试用结果留空。请过但都没空才写“缺原话待补” ____________。没去请不能写。</p><p class="small">静音看视频时，对方说出的变化</p><div class="line"></div><p class="small">独立找到三件了吗？　是 / 否　能播放吗？　能 / 不能　静音看懂了吗？　能 / 不能。看不出的先不圈。</p><p class="small">对方自己打开作品集、找三件和试播时的原话或动作</p><div class="line"></div><p class="rule">正在判定时，作品集打不开、找不齐或不能播放记 0。尚无结论，没人试或只写“挺好玩”看不出成败，先记未判定。课上已过关，当晚失败、没试或空泛评价都保留过关，这晚不计入 4 次。</p></div>
   <div class="box"><h3>4. 我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>5. 我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
-  <div class="s-foot"><span>作品集 · 第 5 晚先补成片，再请人试</span><strong>07</strong></div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">试用同学 __________　课堂试用原话或动作 ___________________________________________________________</p><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
+  <div class="s-foot"><span>作品集 · 第 5 晚缺片先补，再请人试</span><strong>07</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>第 6 晚 · 作品集再试</span><span>03 学员成果手册</span></div>
   <h2>第 6 晚再试作品集</h2>
-  <p>今晚 30 分钟：请 1 个人再试用作品集。先记下他能否自己找到三件、视频能否播放，再记下他最想改的一条。只改一处。没去请人，不能自己填写“找到了、能播”，也不能直接写缺原话待补。</p>
+  <p>今晚最多 30 分钟。请 1 个人再试用作品集。先记下他能否自己找到三件、视频能否播放，再记下他最想改的一条。只改一处。没去请人，不能自己填写“找到了、能播”，也不能直接写缺原话待补。</p>
   <div class="box"><h3>别人试的 · 第 6 晚</h3>
-    <p class="small">试用者是谁：____________________</p>
+    <p class="small">试用者是谁（可用化名）____________________</p>
     <p class="small">请不到就写请过谁、谁没空：____________________</p>
-    <p class="small">没留下试用者、也没写请过谁：下面空着，不能自己圈，也不要圈。</p>
-    <p class="small">是否找到三件：是 / 否</p>
+    <p class="small">没人实际试，反应和试用圈选都空着。请过人但都没空才写“缺原话待补” ______________。</p>
+    <p class="small">对方自己打开作品集、找三件和试播时的原话或动作</p><div class="line"></div>
+    <p class="small">是否自己找到游戏、视频和应用？　是 / 否。看不出结果就不圈。</p>
     <p class="small">视频能否播放：能 / 不能</p>
     <p class="small">最想改的一条：</p><div class="line"></div>
-    <p class="small">找不到三件，或视频不能播：记 0，未过关。只写“最想改的一条”、没有写清找到三件和视频能播：不计入结业 4 次，过关写未判定。只写“挺好玩”：未判定。</p>
+    <p class="small">正在判定时，打不开、找不齐或不能播放记 0。只有建议或“挺好玩”看不出成败，尚无结论才记未判定。原来记 0，没复测过关仍是 0。课上已过关，当晚失败、没试或只写建议、空话，保留过关。这些都不计入 4 次。</p>
   </div>
   <div class="box"><h3>我改的 · 只改一处</h3><div class="line"></div></div>
   <div class="box"><h3>我分享的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div></div>
-  <div class="note">第 6 次课后，下一次课开头分享并正式展示。作者先不讲解。第 6 晚作业要带回试用者、是否找到三件、视频能否播放、最想改的一条、改了哪一处。</div>
-  <div class="s-foot"><span>第 6 晚必须留下试用者，不能自己代填试用结果</span><strong>08</strong></div>
+  <div class="review"><b>课堂记录 · 请试用或听分享的同学填写，老师抽看的由老师记录</b><p class="small">分享或补讲日期 ______________　听完再圈　讲清 / 未讲清　　缺席由老师另记。</p></div>
+  <div class="note">第 7 次先交作业，再分享改过的作品集，补试后正式展示。展示时你先别讲，让对方自己打开。第 6 晚的作业要记录找齐与否、能否播放、最想改的一条和实际修改。</div>
+  <div class="s-foot"><span>第 6 晚写清谁试了或请过谁，试用结果不能代填</span><strong>08</strong></div>
 </section>
 
 <section class="sheet">
   <div class="s-head"><span>判断证据 · 结业要用</span><span>03 学员成果手册</span></div>
   <h2>判断证据</h2>
-  <p>判断证据不卡单件过关。结业全程至少 1 条。用过 AI 必须是真拒绝。只写 3 个决定不算判断证据。下面这张表由你勾选自己有没有这些材料，不是给家长打分。</p>
+  <p>判断证据不影响单件过关。结业全程至少 1 条，用过 AI 就要真实拒绝过一条建议。只列 3 个决定不算。选左边或右边写。想给多件作品保留证据，可以复印本页。<br>这条证据对应的作品 ___________________________</p>
   <div class="grid2">
     <div class="card">
       <h3>用了 AI</h3>
       <p class="small">AI 建议原句：</p><div class="line"></div>
-      <p class="small">我没照做的理由：</p><div class="line"></div>
+      <p class="small">我没照做的部分（理由可选）</p><div class="line"></div>
       <p class="small">作品上因此不同的地方：</p><div class="line"></div>
     </div>
     <div class="card">
       <h3>本次没用 AI</h3>
-      <p class="small">写“本次没用 AI”。</p>
+      <p class="small">写“本次没用 AI” ____________________</p>
       <p class="small">1 个自己的取舍：</p><div class="line"></div>
       <p class="small">作品上对应的地方：</p><div class="line"></div>
     </div>
   </div>
-  <h3>2 分还要这些，结业不要求每件都拿到 2 分</h3>
+  <h3>2 分要集齐这 6 项，自己打勾检查。结业无需件件 2 分</h3>
   <table class="tight">
-    <thead><tr><th>作品</th><th>3 个决定</th><th>判断证据</th><th>第一版还在</th><th>只改一处</th><th>试用者原话</th></tr></thead>
+    <thead><tr><th>作品</th><th>独立用完</th><th>能指出 3 个决定</th><th>本件判断证据</th><th>第一版还在</th><th>只改一处</th><th>试用者原话</th></tr></thead>
     <tbody>
-      <tr><td>网页</td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>游戏</td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>视频</td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>应用</td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>作品集</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>网页</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>游戏</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>视频</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>应用</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>作品集</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
+  <p class="small">我能在作品上指出的 3 个决定</p><div class="line"></div><div class="line"></div><p class="small">第一版放在哪里？哪一处根据试用意见改过？</p><div class="line"></div>
   <div class="note">完成与否看老师填写的记录表，家长可以查阅。看到“过关：未判定”，表示还没判完。看到“缺原话待补”，表示作品可以已经过关，但这一次还不计入 4 次。看到 0 分并写着待独立复测，表示还要再独立试一次。</div>
   <div class="s-foot"><span>结业至少 1 条判断证据 · 用过 AI 必须真拒绝</span><strong>09</strong></div>
 </section>
@@ -252,17 +288,17 @@ ol,ul{margin:3px 0 7px;padding-left:18px}
 <section class="sheet">
   <div class="s-head"><span>第 7 天 · 展示、小测、第 7 晚</span><span>03 学员成果手册</span></div>
   <h2>第 7 天</h2>
-  <p>第 7 天不再另做全班互试。开头分享并展示作品集。作者先不讲解，观众自己打开作品集。每人再用 60–90 秒讲三句，并补一句还有哪一处没做好。</p>
-  <div class="box"><h3>展示时我准备的三句话</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div><p class="small">还有哪一处没做好：</p><div class="line"></div></div>
+  <p>先交第 6 晚作业，分享改好的作品集，不另做全班互试。未判定的先补试。正式展示时你先不讲解，观众自己打开。作品集打不开、找不齐三件或视频不能播，改记 0，结业暂缓。原来没过或未判定，展示达到过关线也能改判。</p>
+  <div class="box"><h3>观众试完我再讲三句，补一句不足，记下至少一条真实意见</h3><p class="small">里面有什么：</p><div class="line"></div><p class="small">为什么这么做：</p><div class="line"></div><p class="small">想听哪一条意见：</p><div class="line"></div><p class="small">还有哪一处没做好：</p><div class="line"></div><p class="small">收到的真实意见</p><div class="line"></div></div>
   <div class="box"><h3>换题小测 · 20 分钟</h3>
     <p>正式题：给一位第一次来班级的同学，做一张 60 秒内能看懂的值日提醒页。看完这页，对方要知道先扫地还是先擦黑板，以及这两件事的顺序。</p>
-    <p class="small">先写下三句。给谁用：</p><div class="line"></div>
+    <p class="small">先用 4 分钟独立写三句，写完才可用 AI。再用 10 分钟做最小页，最后 6 分钟两人互看，每人 60 秒。<br>给谁用</p><div class="line"></div>
     <p class="small">先写什么：</p><div class="line"></div>
     <p class="small">怎样算看懂：</p><div class="line"></div>
     <p class="small">最小页做在：纸上 / 网页。旁边同学或老师是否在 60 秒内看出先做哪一件、后做哪一件：能 / 不能。三句空白、三句对不上最小页、看不出顺序，或交不出最小页：小测未完成。</p>
   </div>
   <div class="box"><h3>第 7 晚 · 家人自愿看</h3><p>家人愿意，就把作品集给他看。家人可以拒绝。这次不卡结业。</p><p class="small">准备采纳哪一条；家人拒绝就写“家人未看”：</p><div class="line"></div></div>
-  <div class="note">结业在第 7 天展示和小测后判定。要同时满足：五件都过关；第 1–6 次作业至少 4 次有效原话；全程至少 1 条判断证据；每件有分享或补讲；第 7 天作者先不讲解；小测要让人看出值日顺序。分享未讲清不改作品分数。第 7 次作业不计入结业。结业不要求每件都拿到 2 分。还有可补的事，先记暂缓，最晚是结业判定后 7 天。第 7 天缺席：另约补展示和补测，补完再判结业。</div>
+  <div class="note">结业看五件都过关，视频能播放。前六晚至少 4 次有效原话或真实动作。全程至少 1 条判断证据，用过 AI 要真拒绝。每件都有分享或补讲。展示时你先不讲解，观众自己打开。小测先写三句再完成值日提醒页。分享未讲清不改作品分数，第 7 晚不计。还能补就先暂缓，判定后 7 天内按同一标准补，过期仍不足不结业。第 7 天缺席可另约补展示和补测。</div>
   <div class="s-foot"><span>第 7 天作者先不讲解 · 小测要让人看出值日顺序</span><strong>10</strong></div>
 </section>
 

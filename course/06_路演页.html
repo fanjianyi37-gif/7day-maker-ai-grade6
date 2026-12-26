@@ -3,185 +3,370 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7 天成果课 · 06 路演页</title>
+<meta name="description" content="小学六年级及以上，7 次课做个人网页、游戏、短视频、小应用和作品集。试试第 4 课的例子，再看家长、学校、机构和伙伴如何参与。">
+<meta name="theme-color" content="#f8f6ee">
+<title>7 天成果课 · 五件作品，交给别人试试</title>
 <style>
-:root{
-  --ink:#16171a;
-  --ink-2:#34373d;
-  --mute:#5c616a;
-  --paper:#f7f4ec;
-  --card:#fff;
-  --line:#d9d3c5;
-  --yel:#f0c400;
-  --cjk:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-}
+:root{color-scheme:light;--paper:#f8f6ee;--ink:#182e2d;--body:#304544;--green:#125c4d;--teal:#d7ede0;--yellow:#ffda55;--rule:#cbd4c9;--mute:#526461;--box:#fffef9;--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#1b1c20;color:var(--ink);font-family:var(--cjk)}
-.toolbar{
-  position:sticky;top:0;z-index:10;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:10px 18px;background:#101114;color:#f4f1e8;border-bottom:2px solid #2c2d33;
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:18px}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.27;text-wrap:balance}
+h1{font-size:clamp(40px,4.8vw,68px);letter-spacing:-.045em;font-weight:850;line-height:1.18}
+h2{font-size:clamp(23px,2.35vw,32px);font-weight:750;letter-spacing:-.025em}
+h3{font-size:21px}
+p,li{color:var(--body)}b,strong{color:var(--ink);font-weight:700}
+a{color:var(--green);text-decoration:none}button,summary,a{cursor:pointer;touch-action:manipulation}
+button{background:transparent;color:inherit;padding:0;font:inherit;border:0}
+button:focus-visible,a:focus-visible,article:focus-visible,summary:focus-visible{outline:3px solid #ad420e;outline-offset:4px}
+.wrap{width:min(1140px,91%);margin:0 auto}
+.skip{position:fixed;top:-100px;background:white;padding:10px;z-index:8}.skip:focus{top:0}
+.top,.brand,nav,.kicker,.dhead,.morehead,footer{display:flex;align-items:center}
+.top,.morehead,.dhead{justify-content:space-between}
+.top{padding:17px 0;border-bottom:2px solid var(--ink)}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.03em;gap:11px}
+.seal{font:bold italic 27px/34px Georgia,serif;background:var(--yellow);text-align:center;border:2px solid;width:36px;height:36px;transform:rotate(-6deg);border-radius:10px 10px 3px 10px;box-shadow:2px 2px 0}
+.edition{font-size:14px;font-weight:550;color:var(--mute);letter-spacing:.03em;border-left:1px solid var(--rule);padding-left:12px}
+nav{gap:25px;font-size:15px;font-weight:600}
+nav a{color:var(--ink)}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.print,#expand{display:none;font-size:14px;font-weight:650}.js .print,.js #expand{display:inline-block}
+.print{border:1px solid var(--ink);border-radius:50px;padding:7px 16px}
+.print:hover{background:var(--ink);color:white}
+.phead,.paper-demo,.picks,.result{display:none}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,62px);align-items:center;padding:46px 0 38px}
+.kicker{font-size:15px;color:var(--green);gap:12px;font-weight:650;margin-bottom:22px}
+.kicker b{color:inherit}.kicker i{display:block;width:5px;height:5px;background:currentColor;border-radius:50%}
+.mark{position:relative;display:inline-block;isolation:isolate}
+.mark:after{content:"";position:absolute;z-index:-1;bottom:.04em;left:0;right:-.04em;height:.31em;background:var(--yellow);transform:rotate(-1.7deg);border-radius:80% 30% 60% 30%}
+.lede{font-size:clamp(17px,1.55vw,21px);line-height:1.68;max-width:28em;margin:22px 0 16px}
+.pledge,.small,.demo-note,.sub,footer{font-size:15px;color:var(--mute)}
+.pledge{padding-left:13px;border-left:3px solid var(--green);font-weight:520;color:var(--green)}
+.demo{background-color:var(--yellow);background-image:linear-gradient(#a86d0e15 1px,transparent 1px),linear-gradient(90deg,#a86d0e15 1px,transparent 1px);background-size:23px 23px;border:2px solid var(--ink);border-radius:18px;padding:21px 25px 18px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.dhead{font-size:14px;font-weight:650}
+.dhead b{background:var(--ink);color:var(--yellow);font:700 14px/24px ui-monospace,monospace;padding:3px 7px;border-radius:5px;margin-right:4px}
+.demo h2{margin:17px 0 3px;font-size:clamp(22px,2.05vw,30px)}.demo p{color:#293933}
+.js .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 12px}
+.picks button{display:grid;justify-items:center;padding:6px 4px 8px;background:var(--box);border:2px solid var(--ink);border-radius:11px;font-size:16px;font-weight:700;transition:transform .14s,background-color .14s}
+.picks button:hover{transform:translateY(-3px);box-shadow:0 3px var(--ink)}
+.picks button[aria-pressed=true]{background:var(--teal);box-shadow:inset 0 0 0 2px var(--green)}
+.picks svg{width:min(84px,85%);display:block}
+.js .result,.paper-demo{border-radius:9px;background:#ffefad;padding:10px 13px;font-size:16px;line-height:1.48;font-weight:600}
+.js .result{display:flex;align-items:center;min-height:67px}
+.result.picked{background:var(--ink);color:white}
+.demo-note{font-size:13px;margin-top:10px}
+.paper-demo{display:block;margin-top:12px}.js .paper-demo{display:none}
+.process{display:flex;align-items:center;gap:22px;padding:18px 25px;background:var(--teal);border-radius:12px}
+.index{font-weight:750;flex:none;color:var(--green);font-size:19px}.process p{padding-left:22px;border-left:1px solid #9ebbad}
+.block{margin-top:40px}
+.sub{margin-top:7px}
+.choices{display:flex;gap:6px;margin-top:19px}
+.choices a{display:flex;gap:5px;align-items:center;justify-content:center;color:var(--ink);font-weight:660;flex:1;min-width:0;line-height:1.42;border:1px solid var(--rule);border-radius:9px;padding:12px 3px}
+.choices a span{font:630 13px/1 ui-monospace,monospace;color:#546764}
+.choices a:hover{background:#edece0}
+.choices a[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.choices a[aria-selected=true] span{color:var(--yellow)}
+.panels{margin:10px 0}
+.panels article{border:1px solid var(--rule);padding:20px 23px;background:var(--box);border-radius:12px}
+.panels article p{font-size:17px;line-height:1.65}
+.panels article h3{margin:0 0 8px}
+@media screen{
+  .ready .panels article:not(.on){display:none}
+  .ready.steps article{display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center;min-height:99px}
+  .ready.steps h3{font-size:19px;color:var(--green);margin:0}
+  .ready.roles article h3 span{display:none}
 }
-.toolbar b{font-size:15px}
-.toolbar button{
-  background:var(--yel);color:var(--ink);border:0;border-radius:8px;
-  padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;
+.rhythm,.footnote{margin-top:10px}
+.roles .choices{display:inline-flex;border-bottom:none;gap:6px}
+.roles .choices a{padding:9px 27px;white-space:nowrap;flex:auto;border-radius:28px}
+.roles .choices a[aria-selected=true]{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
+.roles .panels article{border-top:3px solid var(--ink)}
+.action{margin-top:10px}.action b{color:var(--green)}
+.morehead{margin:36px 0 16px}#expand{color:var(--green);border-bottom:1px solid}
+details{border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:flex-start;gap:12px;list-style:none;line-height:1.5;font-size:18px;font-weight:650;padding:17px 0}
+summary::-webkit-details-marker{display:none}summary>span{font-size:14px;font-weight:450;margin-left:auto;color:var(--mute)}
+summary:after{content:"+";font:500 24px/1 ui-monospace,monospace;flex:none;color:var(--green)}
+details[open] summary:after{content:"−"}
+summary:hover,details[open] summary{color:var(--green)}
+.inner{padding:0 0 20px;max-width:58em}
+.inner p+p,.inner ol+p,.inner p+ol{margin-top:10px}
+ol{padding-left:1.45em}li+li{margin-top:7px}li::marker{color:var(--green);font-weight:720}
+footer{flex-wrap:wrap;margin:17px 0 0;padding:19px 0 36px;border-top:2px solid var(--ink);gap:8px 22px;font-size:14px}footer a{margin-left:auto}
+@media screen and (max-width:970px){
+ .hero{gap:26px}.kicker{font-size:14px;gap:7px;flex-wrap:wrap}.demo{padding:18px}
+ .steps .choices a{flex-direction:column;gap:7px;font-size:15px}.picks button{font-size:15px}.js .picks{gap:7px}
 }
-.pages{padding:22px 14px 48px;display:flex;flex-direction:column;gap:22px;align-items:center}
-.sheet{
-  width:210mm;min-height:297mm;background:var(--paper);color:var(--ink);
-  padding:11mm 12mm 10mm;display:flex;flex-direction:column;
+@media screen and (max-width:800px){
+ .hero{grid-template-columns:1fr;padding:28px 0}.intro{max-width:640px}.lede{max-width:none}.hero h1{font-size:clamp(37px,8vw,55px)}
+ .kicker{margin-bottom:14px}.demo{box-shadow:3px 3px 0}.demo h2{margin-top:12px}.js .picks{margin:10px 0}.picks svg{max-width:74px}
+ .brand{font-size:17px}.edition{display:none}nav{gap:15px;font-size:14px}.ready.steps article{grid-template-columns:1fr;gap:7px}
+ .roles .choices a{padding:9px 19px}.panels article h3{font-size:19px}
 }
-.s-head,.s-foot{
-  display:flex;justify-content:space-between;gap:12px;
-  font-size:12px;font-weight:700;color:var(--mute);
+@media screen and (max-width:620px){
+ .wrap{width:90%}.top{padding:13px 0;flex-wrap:wrap;gap:10px}.brand{gap:8px}.seal{width:27px;height:27px;line-height:24px;font-size:22px;border-radius:7px 7px 2px}
+ nav{gap:12px;font-size:13px}nav a:first-child,.js .top .print{display:none}
+ .hero{gap:20px;padding:24px 0}.kicker{font-size:13px;gap:7px}.lede{font-size:17px;margin:15px 0 11px;line-height:1.57}
+ .hero h1{font-size:clamp(30px,9.5vw,46px);letter-spacing:-.04em}
+ .pledge,.sub,.small{font-size:14px}.demo{padding:14px;border-radius:12px}.dhead,.demo-note{font-size:12px}
+ .js .picks{gap:7px}.picks button{font-size:14px;border-width:1.5px}.picks svg{max-width:65px}.js .result{min-height:64px;font-size:15px;padding:8px 10px}
+ .demo h2{font-size:clamp(19px,5.3vw,23px)}.demo h2+p{font-size:14px}
+ .process{display:block;padding:15px 17px}.process p{padding:0;border:none;font-size:15px}.index{font-size:17px;margin-bottom:4px}
+ .block{margin-top:30px}.choices,.roles .choices{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;gap:5px}
+ .steps .choices a{font-size:14px;padding:10px 1px;gap:4px}.steps .choices a:last-child{grid-column:span 2;flex-direction:row;gap:6px}
+ .roles .choices{grid-template-columns:.8fr .8fr 1.25fr 1.25fr}.roles .choices a{font-size:14px;padding:10px 1px;border-radius:8px}
+ .panels article{padding:15px 16px}.panels article p,.inner p,.inner li{font-size:16px}
+ .ready.steps h3{font-size:17px}.panels article h3{font-size:18px}.morehead{margin:26px 0 10px}
+ summary{font-size:16px;gap:5px;justify-content:space-between}summary>span{display:none}footer{font-size:13px}
 }
-.s-head{padding-bottom:6px;border-bottom:2.5px solid var(--ink);margin-bottom:9px}
-.s-foot{margin-top:auto;padding-top:6px;border-top:1.5px solid var(--ink)}
-h1{margin:0 0 7px;font-size:26px;line-height:1.2}
-h2{margin:0 0 7px;font-size:20px;line-height:1.25}
-h3{margin:8px 0 4px;font-size:14.5px}
-p,li{font-size:12.4px;line-height:1.4;color:var(--ink-2)}
-.lead{font-size:14.5px;color:var(--ink)}
-.kicker{
-  display:inline-block;align-self:flex-start;width:auto;background:var(--yel);color:var(--ink);
-  font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:8px;
+@media screen and (max-width:360px){
+ .hero h1{font-size:9.5vw}.kicker{font-size:12px}.roles .choices a,.steps .choices a{font-size:13px}.dhead{font-size:11px}
 }
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.card{background:var(--card);border:1.8px solid var(--ink);border-radius:10px;padding:8px 10px}
-.card h3{margin-top:0}
-table{width:100%;border-collapse:collapse;background:#fff;border:1.8px solid var(--ink);margin:6px 0 8px}
-th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;font-size:11.4px;line-height:1.32}
-th{background:var(--ink);color:var(--yel);font-size:11.2px;border-color:#2a2c31}
-.note{background:#fff;border:1.5px dashed var(--ink);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.4}
-ol,ul{margin:4px 0 8px;padding-left:18px}
-.tight th,.tight td{padding:3px 5px;font-size:11.1px;line-height:1.28}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@page{size:A4 portrait;margin:10mm 11mm}
 @media print{
-  @page{size:A4 portrait;margin:8mm}
-  html,body{background:#fff}
-  .toolbar{display:none!important}
-  .pages{padding:0;gap:0;display:block}
-  .sheet{width:auto;min-height:auto;padding:0;break-after:page;page-break-after:always}
-  .sheet:last-child{break-after:auto;page-break-after:auto}
-  .grid2{grid-template-columns:1fr 1fr}
-  .grid3{grid-template-columns:1fr 1fr 1fr}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-@media screen and (max-width:860px){
-  .sheet{width:100%;min-height:auto;padding:18px}
-  .grid2,.grid3{grid-template-columns:1fr}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{font-size:11pt;line-height:1.55;background:white}
+  .wrap{width:auto}.leaf{break-after:page}.leaf:last-child{break-after:auto}
+  .phead{display:flex;align-items:center;justify-content:space-between;padding-bottom:3mm;border-bottom:1.4pt solid;font-size:10pt}
+  .top,.skip,.choices,.roles .choices,.js .picks,.js .result,.js #expand,footer a,summary:after,.sub,.demo-note{display:none!important}
+  .js .paper-demo{display:block;font-size:10.6pt;line-height:1.5;padding:2mm;margin:2mm 0 0}
+  .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:6mm;padding:7mm 0 6mm}
+  h1{font-size:29pt;line-height:1.22}h2{font-size:17pt}
+  .demo{padding:4mm;border-radius:3mm;box-shadow:1mm 1mm 0 var(--ink)}
+  .demo h2{font-size:14pt;margin-top:4mm}.demo h2+p,.dhead,.dhead b{font-size:9.5pt}
+  .kicker{font-size:9.5pt;gap:2mm;margin-bottom:3mm}.lede{font-size:11pt;margin:3mm 0 2mm}
+  .pledge,.small,footer{font-size:9.8pt;line-height:1.5}.pledge{padding-left:2.5mm}
+  .process{gap:4mm;padding:3mm 4mm;font-size:10.5pt}.index{font-size:11pt}.process p{padding-left:4mm}
+  .block{margin-top:4mm}.block>h2{margin-bottom:2mm}
+  .steps .panels:before{display:block;content:"每件都要符合安全要求。触及第 3 页安全七条中的任一条，记 0，未过关。";font-size:10pt;color:var(--green);font-weight:650;margin-bottom:3mm}
+  .panels{margin:0}.panels article,.roles .panels article{padding:2.9mm 0;border:none;border-top:.4pt solid var(--rule);border-radius:0;background:white;break-inside:avoid}
+  .panels article p{font-size:10.6pt;line-height:1.55}
+  .panels article h3{margin:0 0 1mm;font-size:11.6pt;color:var(--green)}
+  .steps .panels article{display:grid;grid-template-columns:36mm 1fr;gap:2mm}
+  .steps .panels article h3{font-size:10.8pt;line-height:1.55}
+  .roles .panels article{padding:1.22mm 0}.roles .panels article p{font-size:10.1pt;line-height:1.40}.action{margin-top:1mm}
+  .footnote,.rhythm{margin-top:2.5mm}
+  .morehead{margin:3mm 0 1mm}
+  details::details-content{content-visibility:visible;display:block}
+  details{border-color:var(--rule);break-inside:avoid}
+  summary{padding:2mm 0 1.6mm;font-size:12pt;color:var(--green)}summary span{font-size:10pt}
+  .inner{padding-bottom:2.2mm;max-width:none;font-size:10.1pt;line-height:1.42}
+  .inner p+p,.inner ol+p,.inner p+ol{margin-top:1.5mm}.inner li+li{margin-top:1.7mm}
+  .leaf:last-child .inner{font-size:11pt;line-height:1.6;padding-bottom:5mm}
+  .leaf:last-child summary{font-size:15pt;padding:5mm 0 3mm}.leaf:last-child details:first-of-type{border:0}
+  footer{margin-top:3mm;padding:3mm 0 0;gap:3mm}
 }
 </style>
 </head>
 <body>
-<header class="toolbar">
-  <b>06 路演页 · 对外讲这 7 次课做出什么</b>
-  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+<a class="skip" href="#start">跳到课程介绍</a>
+<header class="top wrap">
+  <div class="brand"><span class="seal" aria-hidden="true">7</span>7 天成果课 <span class="edition">AI 创作实践</span></div>
+  <nav aria-label="页内导航"><a href="#work">七次课</a><a href="#who">参与方式</a><a href="#rules">安全与结业</a><button type="button" class="print" id="print">打印全文</button></nav>
 </header>
-<main class="pages">
-
-<section class="sheet">
-  <div class="s-head"><span>7 天成果课 · 六年级及以上</span><span>06 路演页</span></div>
-  <div class="kicker">对外说明 · 第一阶段 7 次课</div>
-  <h1>7 次课，孩子自己做出 5 件能给别人看的作品</h1>
-  <p class="lead">这门课给小学六年级及以上学生。每次课 120–150 分钟。本轮不做歌曲。孩子带走个人网页、一局能玩完的小游戏、一段 8–15 秒视频、一个别人能用的小应用，以及把这几件装在一起的作品集网页。</p>
-
-  <div class="grid3">
-    <div class="card"><h3>做成什么样</h3><p>过关看别人能不能自己用完，不看孩子怎么讲解，也不看画面炫不炫。网页不卡秒表。</p></div>
-    <div class="card"><h3>谁来做</h3><p>作品是孩子自己的。作业每次不超过 30 分钟。家长可以辅导、引导，但不能妨碍孩子的想法，也不能替孩子想、替孩子改。</p></div>
-    <div class="card"><h3>第 7 次课看什么</h3><p>作者先不讲解，观众自己打开作品集。再做一次换题小测，要让人看出值日顺序。</p></div>
-  </div>
-
-  <h2>7 次课各交出什么</h2>
-  <table class="tight">
-    <thead><tr><th>课次</th><th>当堂做出</th><th>怎样算过关</th></tr></thead>
-    <tbody>
-      <tr><td>第 1 次</td><td>个人网页</td><td>能打开；别人自己打开后能说出这是谁、能看到什么；至少有 3 块自己决定的内容，并要能说出这 3 块是自己决定的；安全记 0 事项一条都没有</td></tr>
-      <tr><td>第 2 次</td><td>一局小游戏</td><td>别人不用讲解就能玩完一局，并知道怎样算完成；安全记 0 事项一条都没有</td></tr>
-      <tr><td>第 3 次</td><td>8–15 秒视频</td><td>成片 8–15 秒；关掉声音也能看懂画面里发生了什么变化；变化必须出现在画面里，字幕不能代替画面；安全记 0 事项一条都没有。只有分镜，视频未过关</td></tr>
-      <tr><td>第 4 次</td><td>一个小应用</td><td>写清给谁用，并有一句说明；别人能按说明完成一件小事；这是办事页，不是猜题游戏；安全记 0 事项一条都没有</td></tr>
-      <tr><td>第 5 次</td><td>作品集第一版</td><td>网页能打开；别人能自己找到游戏、视频、应用；视频能播放；安全记 0 事项一条都没有。视频不能播，作品集未过关。入口名字好不好猜，只用于 2 分</td></tr>
-      <tr><td>第 6 次</td><td>按意见只改一处</td><td>仍按作品集过关线看。第 6 次课前必须有能播放的成片</td></tr>
-      <tr><td>第 7 次</td><td>展示 + 小测</td><td>作者先不讲解，观众自己打开作品集。小测先写下三句，并交出能让人看出值日顺序的最小页</td></tr>
-    </tbody>
-  </table>
-  <p>网页第 2 次课开头分享，游戏第 3 次课开头分享，视频第 4 次课开头分享，应用第 5 次课开头分享，作品集第 6 次课开头分享，第 7 次课开头再分享并正式展示。分享时只讲三句：里面有什么；为什么这么做；想听哪一条意见。</p>
-  <div class="note">出现安全记 0 事项一条，这件作品就记 0，未过关。安全记 0 只有下一页这 7 条。作品怎样算完成，以《05 验收标准与样例》为准。</div>
-  <div class="s-foot"><span>过关看别人能不能自己用完</span><strong>01</strong></div>
-</section>
-
-<section class="sheet">
-  <div class="s-head"><span>安全 7 条 · 结业 6 样</span><span>06 路演页</span></div>
-  <h2>安全记 0 的只有这 7 条</h2>
-  <ol>
-    <li>未经同意的可定位信息，包括未经同意的真实全名。学校、班级、住址、电话、能让人找到孩子的地点，本轮一律不写。</li>
-    <li>同学照片或同学合影，本轮一律不放。</li>
-    <li>未经家长同意的家人照片。</li>
-    <li>未经同意的孩子露脸或露校服。默认拍物件、手、桌面。</li>
-    <li>未经同意的公开链接，或发到公开平台。</li>
-    <li>来源不清的网络音乐或图片。家长同意也不能用。</li>
-    <li>未经同意对外展示可识别的家庭内部。门牌、证件、快递单、屏幕上的私人信息，本轮一律不拍。</li>
-  </ol>
-  <div class="note">出现任一条，这件作品记 0，未过关。经家长同意的真实全名、家人照片、露脸或露校服、公开链接、家庭内部展示，可以留在作品里。由老师在事情发生前询问家长。家长口头同意或书面同意都可以，回条不是必须交回的家长任务。家长未答复，按不同意处理。需注册账号、上传照片、拍摄家庭内部：未同意时先停做，不改分。</div>
-
-  <h2>结业看这 6 样</h2>
-  <p>结业在第 7 次课展示和小测完成后判定。第 7 次作业不计入结业。结业看过关，不要求每件都拿到 2 分。</p>
-  <ol>
-    <li>个人网页、小游戏、视频、小应用都过关；视频是能播放的 8–15 秒成片。</li>
-    <li>作品集过关：能打开，别人能自己找到三件作品，视频能播放。</li>
-    <li>第 1–6 次课后作业里，至少 4 次有效原话或真实动作。有效，指能证明当晚那一件已被独立用完。卡住、没做成、待补、成片待补、只写“挺好玩”、空泛的话不计入。课堂互试原话不自动算作这 4 次。第 3 晚成片补上后，必须另有一次视频过关原话。第 6 晚只写“最想改的一条”、没有写清找到三件和视频能播，不计入。试用者不必是家长。</li>
-    <li>全程至少 1 条判断证据。用过 AI，必须是真拒绝，并能在作品上指出不同。只写 3 个决定，不算判断证据。</li>
-    <li>第 7 次课展示时，作者先不讲解，观众自己打开作品集。</li>
-    <li>换题小测完成：先写下三句，并交出能让人看出值日顺序的最小页。</li>
-  </ol>
-  <div class="note">每件作品都要有分享记录，或缺席后的补讲记录。一直没有，结业暂缓。还有可补的事，先记暂缓，最晚是结业判定后 7 天。补做日过后仍不够，记否。第 7 次课缺席：另约补展示和补测，先记暂缓。</div>
-  <div class="s-foot"><span>安全只有 7 条 · 结业看这 6 样</span><strong>02</strong></div>
-</section>
-
-<section class="sheet">
-  <div class="s-head"><span>作业归孩子 · 家长可以帮忙</span><span>06 路演页</span></div>
-  <h2>作业是孩子的，家长不必完成每晚任务</h2>
-  <p>作业布置给孩子，由孩子完成。每次不超过 30 分钟。不新开账号，不新装软件。第 1–6 晚，孩子都要请 1 个人试。可以请家人，也可以请其他人。试用者不必是家长。家长可以拒绝试用。家长不当试用者，不算孩子没完成作业。</p>
-
-  <div class="grid2">
-    <div class="card">
-      <h3>家长可以这样做</h3>
-      <ul>
-        <li>问孩子今晚做哪一件、卡在哪里，帮他看时间。</li>
-        <li>孩子请您试用时，可以答应，也可以拒绝。</li>
-        <li>答应试用时，在孩子的电脑上，或老师指定的课堂文件里，自己打开、自己玩、自己看、自己用。默认不打开公开链接。</li>
-        <li>试用时不讲解，不代做，不替孩子改。可以留下自己用完后的第一句话，或指出卡在哪一步。</li>
-        <li>不同意某个想法时，可以引导、提问、提醒安全。</li>
-      </ul>
+<main class="wrap" id="start">
+<section class="leaf" aria-label="课程与五件作品">
+  <div class="phead"><b>7 天成果课　/　AI 创作实践</b><span>课程与作品　·　01 / 03</span></div>
+  <div class="hero">
+    <div class="intro">
+      <p class="kicker"><b>小学六年级及以上</b><i></i>7 次课，每次 120–150 分钟</p>
+      <h1>孩子先不讲，<br>你能<span class="mark">自己用完</span>吗？</h1>
+      <p class="lede">从一张个人网页开始，孩子自己设计游戏、视频和小应用，再把它们装进作品集。<strong>五件作品，都要交给别人独立试用。</strong></p>
+      <p class="pledge">作品默认不公开。作业每次不超过 30 分钟，家长可以拒绝试用。</p>
     </div>
-    <div class="card">
-      <h3>请不要这样做</h3>
-      <ul>
-        <li>不要妨碍孩子的想法，也不要替孩子决定作品内容。</li>
-        <li>不要替孩子改作品。</li>
-        <li>不要要求孩子按家长想法重做。</li>
-        <li>每晚试用、交回条、打分，都不是家长必须完成的任务。</li>
-      </ul>
-    </div>
+    <aside class="demo" aria-label="第四课应用示例">
+      <div class="dhead"><span><b>04</b> 教学示例</span><span>给课间想找点事做的同学</span></div>
+      <h2>课间三分钟，先做什么？</h2>
+      <p>选一件想做的事，看看第一步。</p>
+      <div class="picks" role="group" aria-label="选择一项课间活动">
+        <button type="button" data-result="先拿彩铅盒，选两支颜色不同的笔，画一片叶子。" aria-pressed="false">
+          <svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="#192a2a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#b0d8cc" d="M13 16 62 8 73 64 24 72Z"/><path fill="#fffef5" d="M22 12 74 16 69 70 17 66Z"/><path fill="#f6c647" d="M32 48Q33 29 56 26Q57 47 32 48Z"/><path fill="none" d="M28 54 48 34M34 56 50 57"/><path fill="#fc835e" d="M84 10 55 51 52 65 65 58 94 17Z"/><path d="M55 51 65 58 52 65Z" fill="#ffdeb3"/><path fill="none" d="M80 16 90 23M52 65 56 60M61 50 80 24"/></g></svg>
+          画一画
+        </button>
+        <button type="button" data-result="先把书翻到书签那一页，找出上次读到的那一行。" aria-pressed="false">
+          <svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="#192a2a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#fc835e" d="m7 19 42 6 44-6v48l-42 6-44-6Z"/><path fill="#fffef5" d="M12 12Q33 9 50 22Q67 9 88 12V58Q68 55 50 67Q32 55 12 58Z"/><path fill="#98cfc0" d="M62 15 73 12V39L67 34 62 40Z"/><path d="M50 22V65M20 25Q32 24 42 31M20 35Q32 34 42 41M20 45Q29 45 35 48M59 49Q70 45 80 46" fill="none"/></g></svg>
+          读两页
+        </button>
+        <button type="button" data-result="先把桌上的散页叠齐，夹进对应的课本里。" aria-pressed="false">
+          <svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="#192a2a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#f7c748" d="M72 11 67 47 76 49 81 13Z"/><path fill="#fc835e" d="M86 20 74 50 81 54 94 24Z"/><path d="M59 35H91L86 66H64Z" fill="#a1d6c5"/><path fill="#fffcf3" d="m16 28 36-12 12 33-36 13Z"/><path fill="#fc835e" d="M8 41H48L55 51V66H8Z"/><path fill="#fffef5" d="M13 37H54V58H13Z"/><path fill="#ffdc72" d="M8 44H26L32 48H59L55 66H8Z"/><path fill="none" d="M33 56H45M21 8v9M8 13l6 7M5 26l7-1M8 69H96"/></g></svg>
+          整理桌面
+        </button>
+      </div>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true"><span id="answer">挑一个，就知道先拿什么、先做什么。</span></div>
+      <div class="paper-demo">例如选“画一画”，就会看到“先拿彩铅盒，选两支颜色不同的笔，画一片叶子。”</div>
+      <p class="demo-note">按第 4 课案例制作，可离线试用。未使用学员作品。</p>
+    </aside>
   </div>
-
-  <h3>孩子请不到人时</h3>
-  <ul>
-    <li>家人不方便，孩子改请其他人。其他人也请不到，孩子写下请过谁、谁没空，再写缺原话待补。</li>
-    <li>没去请人，孩子不能自己填写对方原话，不能自己圈结果，也不能写缺原话待补。</li>
-    <li>家长不必记录试用结果，不必圈结果，也不必补当试用者。下一次课同学互试，仍可判定过关。</li>
-    <li>卡住、没做成，由老师记 0。只写“挺好玩”且看不出过关线是否用完，不记 0，也不计入结业 4 次。</li>
-    <li>课上已经看见独立用完并记过关后，当晚作业失败或只写空泛句，作品过关保持。</li>
-  </ul>
-
-  <h3>第 7 次课</h3>
-  <p>家长可以来看，也可以不来；不来不卡结业。第 7 晚家人看作品集是自愿的。仍未判定、且课上还没看见独立用完的作品，展示前由同学或老师补试一次。</p>
-
-  <div class="note">课堂工具：思考用 DeepSeek。网页、游戏、应用用 WorkBuddy，必要时用 DeepSeek Harness。视频分镜可用 LiblibAI，成片用即梦，可灵备用。孩子不各自注册一堆账号。未满 18 岁的工具账号，由家长管理或知情同意后使用。家长不同意注册时，孩子继续用课堂方式，作品不改分。</div>
-  <div class="s-foot"><span>作业是孩子的 · 第 7 次课把作品给别人自己打开</span><strong>03</strong></div>
+  <div class="process">
+    <div class="index">AI 怎么用</div>
+    <p>先自己想，再问 AI。如果 AI 建议加天气和日记，孩子可以说“不”。<b>留下第一版，听完试用意见，只改一处，再请人试。</b></p>
+  </div>
+  <section class="block" id="work" aria-labelledby="worktitle">
+    <h2 id="worktitle">七次课，做出五件作品</h2>
+    <p class="sub">选一课看怎样算完成。每件作品都要符合安全要求，触及安全七条中的任一条记 0。</p>
+    <div class="switcher steps" data-label="按课次查看">
+      <div class="choices">
+        <a href="#d1"><span>01</span>个人网页</a><a href="#d2"><span>02</span>小游戏</a><a href="#d3"><span>03</span>短视频</a><a href="#d4"><span>04</span>小应用</a><a href="#d5"><span>05</span>作品集</a><a href="#d6"><span>06</span>改一处</a><a href="#d7"><span>07</span>展示与小测</a>
+      </div>
+      <div class="panels">
+        <article id="d1"><h3>01　个人网页</h3><p>网页能打开，对方自己说出这是谁、能看到什么，不限时。孩子能指出至少三块由自己决定的内容。</p></article>
+        <article id="d2"><h3>02　小游戏</h3><p>第一次玩的人不听讲解，也能自己玩完一局，知道怎样算完成。可以只做三道选择题。</p></article>
+        <article id="d3"><h3>03　短视频</h3><p>实拍或生成 8–15 秒成片。关掉声音，观众能从画面看懂变化，例如桌面从乱到整齐。字幕不能代替画面，只有分镜记 0，成片待补。</p></article>
+        <article id="d4"><h3>04　小应用</h3><p>写清给谁用，给出一句说明。别人能照着办成一件小事，例如选好课间活动并找到第一步。猜题游戏不能替代办事页。</p></article>
+        <article id="d5"><h3>05　作品集</h3><p>在个人网页里放进游戏、视频和应用。别人能自己打开网页、找到三件作品并播放视频。视频不能播记 0。入口名字好不好猜只影响 2 分。</p></article>
+        <article id="d6"><h3>06　改一处</h3><p>本次课前须有可播放的成片。先收作业，再互试、分享作品集。选一条试用意见，只改一处，再试能否找到三件和播放视频。</p></article>
+        <article id="d7"><h3>07　展示与小测</h3><p>先交作业，再分享改好的作品集。正式展示时作者先不讲解，由观众自己打开。随后用 20 分钟换题做值日提醒页，看看别人能否在 60 秒内看出先后。</p></article>
+      </div>
+    </div>
+    <p class="small rhythm">第 2–6 次课先收作业、再互试、后分享。每次说清作品里有什么，为什么这样做，想听哪条意见。展示时再说一处不足，收回至少一条真实意见。</p>
+  </section>
 </section>
-
+<section class="leaf" aria-label="参与方式与试用">
+  <div class="phead"><b>7 天成果课　/　AI 创作实践</b><span>参与方式与试用　·　02 / 03</span></div>
+  <section class="block" id="who" aria-labelledby="whotitle">
+    <h2 id="whotitle">你最关心什么？</h2>
+    <div class="switcher roles" data-label="按身份查看">
+      <div class="choices"><a href="#family">家长</a><a href="#school">学校</a><a href="#training">培训机构</a><a href="#partner">创业伙伴</a></div>
+      <div class="panels">
+        <article id="family"><h3><span>家长　</span>怎么知道是孩子自己做的？</h3>
+          <p>请孩子指给你看，第一版长什么样，别人在哪儿停住了，后来改了哪里。用过 AI，还可以问“哪条建议你没采纳？”</p>
+          <p class="action"><b>在家可以试</b>　让孩子先不提示，你自己打开作品。愿意就说出实际看到的结果，不必打分、填表或每晚参加。</p></article>
+        <article id="school"><h3><span>学校　</span>课堂里怎样看见每个孩子的学习？</h3>
+          <p>按 16 人班设计。全员互试时，8 对同学同时试 15 分钟。老师完整观察并记录 4 人，另外 12 人由试用同学当场写原话或动作。每人有记录，抽看不代表全班。</p>
+          <p class="action"><b>试课前确认</b>　排好 7 次课，核对课堂电脑、合规账号、校内文件存放范围与家长授权。用作品初稿、改动和换题小测核对学习过程。</p></article>
+        <article id="training"><h3><span>培训机构　</span>换一位老师，能否照着带班？</h3>
+          <p>教师手册给出 120 分钟安排，另有学生投影、可打印手册和统一验收表。多出的 30 分钟留给补做或复测。老师准备课堂电脑、工具和备用方案。</p>
+          <p class="action"><b>建议先试带一课</b>　让代课老师带第 1 课，记录有多少学生能独立打开网页、老师介入几次、制作实际用了多久。课前先试账号、额度和文件重开。</p></article>
+        <article id="partner"><h3><span>创业合作伙伴　</span>怎样判断这门课值不值得继续投入？</h3>
+          <p>建议先试办一班。课程方准备教学材料和评分示范，合作方协调师资、场地、设备及家长沟通。开班前商定数据使用范围和成本分担。</p>
+          <p class="action"><b>共同核算</b>　按作品记录独立通过人数与参与人数，另记待测人数、教师工时、工具费用和补做次数。实班效果、单班成本与收益均待验证。</p></article>
+      </div>
+    </div>
+    <p class="small footnote">以上为课程设计与试课建议。效果与合作条件须另行确认。</p>
+  </section>
+  <div class="morehead" id="rules"><h2>家庭与课堂约定</h2><button id="expand" type="button" aria-expanded="false" aria-controls="home score safety graduation">全部展开</button></div>
+  <details id="home"><summary>每晚谁来试？家长要做什么？<span>作业与工具</span></summary>
+    <div class="inner">
+      <p><b>作业交给孩子。</b>每次不超过 30 分钟，不开新账号、不装新软件。家长可提问、引导、提醒安全，尊重孩子的想法，不代想、代改或强迫重做。家长可以拒绝试用，不影响孩子的作业判定，无需打分、交回条或记录结果。</p>
+      <p>前六晚孩子各请一人试，记原话或动作。家人没空就另请他人。都请不到，写明请过谁、谁没空，才记“缺原话待补”。没人试，原话和结果留空。没去请不能写“缺原话待补”。第 7 次家长到场、当晚看作品都自愿，不影响结业。</p>
+      <p>第 3 晚缺成片，请人看三格分镜，记“成片待补”。第 4 晚只试应用。第 5 晚缺片先补，已有成片就请人静音看变化、找三件并试播。没补完仍记“成片待补”。第 6 晚再查找和播放，记录最想改的一条和实际改动。</p>
+      <p><b>老师准备课堂工具。</b>用 DeepSeek 梳理思路，WorkBuddy 做网页、游戏和应用，必要时用 DeepSeek Harness。分镜可用 LiblibAI，成片可实拍，生成用即梦，可灵备用。未成年人账号由家长管理或知情同意后使用。不同意注册就沿用老师准备的课堂方式，不改分。</p>
+    </div>
+  </details>
+  <details id="score"><summary>只说“挺好玩”，算试用成功吗？<span>怎样判定</span></summary>
+    <div class="inner">
+      <p><b>首次判定时</b>，卡住、没做成、得靠提醒或触及安全七条，记 0，未过关。提醒后才完成，要换没看过这件作品的人独立复测。没有试用记录或只写“挺好玩”、看不出成败，留空记未判定，不记 0。后续独立试用成功可改判。</p>
+      <p><b>课上已见独立用完并记过关</b>，当晚试用失败、没试或仅说“挺好玩”，过关保持，这晚不计入四次有效记录。第 7 次不做全班互试，仍未判定的作品在展示前补试。正式展示时打不开作品集、找不齐三件或视频不能播，作品集改记 0，结业暂缓。展示达标也可把原先 0 分或未判定的作品集改记过关。</p>
+      <p>老师评分，家长可查。独立达标即过关，至少 1 分，不要求判断证据。拿 2 分还须指出三个决定，留存第一版和试用者原话，只改一处，并有本件判断证据。这件若用过 AI，拿 2 分才须在这件上记录真实拒绝。结业不要求件件 2 分。</p>
+    </div>
+  </details>
+</section>
+<section class="leaf" aria-label="安全与结业">
+  <div class="phead"><b>7 天成果课　/　AI 创作实践</b><span>安全与结业　·　03 / 03</span></div>
+  <details id="safety"><summary>哪些信息要保护，哪些事先问家长？<span>安全七条</span></summary>
+    <div class="inner">
+      <p><b>只有以下七项会因安全问题记 0。</b>涉及任一项就先停止展示，改掉后再验收。作品默认只在课堂和家庭指定范围内打开。</p>
+      <ol>
+        <li>未经同意的可定位信息，包括未经同意的真实全名。学校、班级、住址、电话和能找到孩子的地点一律不写。</li>
+        <li>同学照片或同学合影。本轮一律不放，即使同学同意也不放。</li>
+        <li>未经家长同意的家人照片。</li>
+        <li>未经同意让孩子露脸或露校服。建议拍手、物件和桌面。</li>
+        <li>未经同意生成公开链接或把作品发到公开平台。</li>
+        <li>来源不清的网络音乐或图片。家长同意也不能用。用自己拍的、自己画的，或工具明确允许课堂使用的素材。</li>
+        <li>未经同意对外展示可识别的家庭内部。门牌、证件、快递单和屏幕私人信息一律不拍。</li>
+      </ol>
+      <p><b>老师事前逐项询问并记录。</b>家长可口头或书面答复，未答复按不同意处理。真实全名、家人照片、孩子露脸或露校服、公开链接或发布、对外展示可识别的家庭内部，各自得到家长同意后才可进行。</p>
+      <p>使用需注册的账号、上传孩子或家人照片、拍摄可识别的家庭内部也要事先问。未同意就先停做。作品尚无上述七项且未违规展示时，不因此改分。</p>
+    </div>
+  </details>
+  <details id="graduation"><summary>五件做完就能结业吗？<span>六项条件与补做</span></summary>
+    <div class="inner">
+      <p>第 7 次课展示和换题小测后，老师对照以下六项判定。<b>每件还要有分享或补讲记录。</b>第 7 次作业不计入结业。</p>
+      <ol>
+        <li>个人网页、游戏、视频、小应用均过关。视频须为可播放的 8–15 秒成片。</li>
+        <li>作品集过关。别人能自己打开，找到游戏、视频和应用，视频能播放。</li>
+        <li>前六次作业中，至少四次有试用者原话或真实动作，能证明对方独立达到了当晚那件作品的过关要求。卡住、没做成、待补、成片待补和空泛好评不计。课堂互试不自动计入。补记第 3 晚需另有静音看懂成片变化的原话，不能拿第 5 晚作品集反馈代替。第 6 晚只写想改什么，未说明找齐并能播放，也不计。</li>
+        <li>全程至少一条判断证据。只要用过 AI，就要真实拒绝过一条建议，写出 AI 建议原句、自己没照做和作品上因此不同的地方。全程没用 AI，注明这一点，写出自己的取舍和对应之处。只列三个决定不算。</li>
+        <li>正式展示时，作者先不讲解，观众自己打开作品集。</li>
+        <li>完成 20 分钟换题小测。先独立写下“给谁用、先写什么、怎样算看懂”，再做一张符合这三句的值日提醒页。纸面或网页都可以。由同学或老师在 60 秒内看出扫地和擦黑板的先后顺序。</li>
+      </ol>
+      <p><b>还能补就先记暂缓。</b>第 7 次缺席可另约补展示、补测。最晚在判定后 7 天内补做，补试用仍须证明独立用完。补齐后重判，补做期限过后仍不足则不结业。</p>
+    </div>
+  </details>
+  <footer>第一阶段 · 对外介绍　<span>完成标准见《05 验收标准与样例》。课堂安排见《02 教师手册》。</span><a href="#start">回到开头 ↑</a></footer>
+</section>
 </main>
+<script>
+(function () {
+  const $ = (q, r=document) => r.querySelector(q);
+  const all = (q, r=document) => Array.from(r.querySelectorAll(q));
+  const tabs = new Map();
+  all('.switcher').forEach(group => {
+    const links = all('.choices a',group);
+    const list = $('.choices',group);
+    list.setAttribute('role','tablist');
+    list.setAttribute('aria-label',group.dataset.label);
+    const panes = links.map(link=>$(link.hash));
+    function select(i,focus=false) {
+      links.forEach((link,j)=>{
+        const active = i===j;
+        link.setAttribute('aria-selected',String(active));
+        link.tabIndex=active?0:-1;
+        panes[j].classList.toggle('on',active);
+      });
+      if(focus) links[i].focus();
+    }
+    links.forEach((link,i)=>{
+      const id=panes[i].id;
+      link.id='to-'+id;
+      link.setAttribute('role','tab');
+      link.setAttribute('aria-controls',id);
+      panes[i].setAttribute('role','tabpanel');
+      panes[i].setAttribute('aria-labelledby',link.id);
+      panes[i].tabIndex=0;
+      tabs.set('#'+id,()=>select(i));
+      link.addEventListener('click',event=>{event.preventDefault();select(i);});
+      link.addEventListener('keydown',event=>{
+        const next={ArrowLeft:(i+links.length-1)%links.length,ArrowRight:(i+1)%links.length,Home:0,End:links.length-1,' ':i}[event.key];
+        if(typeof next==='number'){ event.preventDefault(); select(next,true); }
+      });
+    });
+    select(0); group.classList.add('ready');
+  });
+  function reveal(){
+    if(tabs.has(location.hash)) tabs.get(location.hash)();
+    const el=document.getElementById(location.hash.slice(1));
+    if (el && el.tagName==='DETAILS') el.open=true;
+  }
+  window.addEventListener('hashchange',reveal);reveal();
+  const buttons=all('.picks button');
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    $('#answer').textContent=btn.dataset.result;
+    $('.result').classList.add('picked');
+  }));
+  const rows=all('details');
+  function sync(){
+    const open=rows.every(d=>d.open);
+    $('#expand').textContent=open?'全部收起':'全部展开';
+    $('#expand').setAttribute('aria-expanded',String(open));
+  }
+  rows.forEach(d=>d.addEventListener('toggle',sync));
+  $('#expand').addEventListener('click',()=>{
+    const to=!rows.every(d=>d.open);rows.forEach(d=>d.open=to);sync();
+  });
+  let prev=null;
+  window.addEventListener('beforeprint',()=>{
+    if(!prev)prev=rows.map(d=>d.open);
+    rows.forEach(d=>d.open=true);
+  });
+  window.addEventListener('afterprint',()=>{
+    if(prev){ rows.forEach((d,i)=>d.open=prev[i]);prev=null;sync(); }
+  });
+  $('#print').addEventListener('click',()=>window.print());
+  document.documentElement.classList.add('js');
+})();
+</script>
 </body>
 </html>
